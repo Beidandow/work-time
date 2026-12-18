@@ -7,7 +7,7 @@
     gym: "今天健身",
     pass: "今天 PASS"
   });
-  const anchor = document.querySelector(".actions");
+  const anchor = document.querySelector("#overtime") || document.querySelector(".actions");
   if (!anchor) return;
 
   const style = document.createElement("style");
