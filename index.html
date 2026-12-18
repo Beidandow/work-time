@@ -616,6 +616,12 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 :is(.island,.home,.japan) #overtime {background:transparent}
 :is(.island,.home) .card {text-shadow:0 1px 4px #000b}
 .japan .card {text-shadow:0 1px 3px #fffc}
+
+.page {touch-action:pan-y pinch-zoom}
+.page img {-webkit-user-drag:none;user-select:none}
+.swipe-hint {margin:20px 0 0;font-size:12px;opacity:.7;letter-spacing:.08em}
+.action-status {min-height:0}
+.action-status:empty {display:none}
 </style>
 </head>
 
@@ -655,12 +661,7 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
         <button type="button" id="otPlus" aria-label="增加 30 分鐘">＋</button>
       </div>
     </details>
-    <div class="actions" role="group" aria-label="網頁操作">
-      <button type="button" id="refreshButton">↻ 立即更新</button>
-      <button type="button" id="pickThemeButton" aria-controls="themePicker" aria-expanded="false">☷ 選擇風格</button>
-      <button type="button" id="motionButton" aria-pressed="false">暫停動畫</button><button type="button" id="shareButton">↗ 分享連結</button>
-    </div>
-    <div class="theme-picker" id="themePicker" role="group" aria-label="選擇網頁風格" hidden></div>
+    <p class="swipe-hint">← 左右滑動切換風格 →</p>
     <p class="action-status" id="actionStatus" role="status" aria-live="polite"></p>
     <p class="extra" id="extra"></p>
     <p class="credit" id="credit"></p>
@@ -993,10 +994,7 @@ async function loadOffTime(manual = false) {
   if (renderRestDay()) return;
   if (isLoading) return;
   isLoading = true;
-  const button = document.getElementById("refreshButton");
   const status = document.getElementById("actionStatus");
-  button.disabled = true;
-  button.textContent = "更新中…";
   if (manual) status.textContent = "正在讀取最新打卡資料…";
   const abort = new AbortController();
   const timeout = setTimeout(() => abort.abort(), 15000);
@@ -1046,72 +1044,61 @@ async function loadOffTime(manual = false) {
   } finally {
     clearTimeout(timeout);
     isLoading = false;
-    button.disabled = false;
-    button.textContent = "↻ 立即更新";
     renderRestDay();
   }
 }
 
 
 // 快速選擇十種風格。
-const themePicker = document.getElementById("themePicker");
-const pickThemeButton = document.getElementById("pickThemeButton");
 const themeLabels = {
-  depp:"電影", minimal:"極簡", cyber:"科技",
-  retro:"復古", bluelan:"藍調", circuit:"電路板", island:"海島度假", japan:"日本", home:"新房子", nephew:"小可愛"
+  depp:"電影", minimal:"極簡", cyber:"科技", retro:"復古", bluelan:"藍調",
+  circuit:"電路板", island:"海島度假", japan:"日本", home:"新房子", nephew:"小可愛"
 };
-function syncThemePicker() {
-  for (const button of themePicker.querySelectorAll("button[data-theme]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.theme === selectedTheme));
+function changeTheme(direction) {
+  const index = THEMES.indexOf(selectedTheme);
+  selectedTheme = THEMES[(index + direction + THEMES.length) % THEMES.length];
+  applyTheme();
+  renderCountdown();
+  document.getElementById("actionStatus").textContent = themeLabels[selectedTheme];
+}
+const swipeSurface = document.querySelector(".page");
+let gesture = null;
+const interactive = "button,summary,a,input,select,textarea,[contenteditable]";
+swipeSurface.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0 || event.target.closest(interactive)) {
+    gesture = null;
+    return;
   }
-}
-for (const theme of THEMES) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.dataset.theme = theme;
-  button.textContent = themeLabels[theme];
-  button.addEventListener("click", () => {
-    selectedTheme = theme;
-    applyTheme();
-    renderCountdown();
-    syncThemePicker();
-    themePicker.hidden = true;
-    pickThemeButton.setAttribute("aria-expanded", "false");
-    document.getElementById("actionStatus").textContent = `已切換為${button.textContent}風格`;
-  });
-  themePicker.appendChild(button);
-}
-syncThemePicker();
-pickThemeButton.addEventListener("click", () => {
-  themePicker.hidden = !themePicker.hidden;
-  pickThemeButton.setAttribute("aria-expanded", String(!themePicker.hidden));
-  if (!themePicker.hidden) syncThemePicker();
+  gesture = {id:event.pointerId, x:event.clientX, y:event.clientY};
+  swipeSurface.setPointerCapture(event.pointerId);
 });
-
-document.getElementById("refreshButton").addEventListener("click", () => loadOffTime(true));
-document.getElementById("shareButton").addEventListener("click", async () => {
-  const url = "https://beidandow.github.io/work-time/";
-  const status = document.getElementById("actionStatus");
-  try {
-    if (navigator.share) {
-      await navigator.share({title:"下班 4.0", url});
-      status.textContent = "已完成分享操作";
-    } else if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(url);
-      status.textContent = "連結已複製，可以貼給朋友";
-    } else {
-      window.prompt("請複製連結分享給朋友", url);
-    }
-  } catch (error) {
-    if (error.name === "AbortError") return;
-    status.textContent = "請手動複製連結";
-    window.prompt("請複製連結分享給朋友", url);
+swipeSurface.addEventListener("pointermove", event => {
+  if (!gesture || gesture.id !== event.pointerId) return;
+  const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+  if (Math.abs(dy) > 20 && Math.abs(dy) > Math.abs(dx)) gesture = null;
+});
+swipeSurface.addEventListener("pointerup", event => {
+  if (!gesture || gesture.id !== event.pointerId) return;
+  const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+  gesture = null;
+  if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    changeTheme(dx < 0 ? 1 : -1);
   }
 });
-
-const motionButton=document.getElementById("motionButton");let motionOff=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function setMotion(){document.documentElement.dataset.motion=motionOff?"off":"on";motionButton.textContent=motionOff?"開啟動畫":"暫停動畫";motionButton.setAttribute("aria-pressed",String(motionOff));}
-setMotion();motionButton.onclick=()=>{motionOff=!motionOff;setMotion();if(motionOff){document.getElementById("confettiLayer")?.remove();document.getAnimations().forEach(a=>a.cancel());}};
+swipeSurface.addEventListener("pointercancel", () => { gesture = null; });
+swipeSurface.addEventListener("lostpointercapture", () => { gesture = null; });
+swipeSurface.addEventListener("dragstart", event => event.preventDefault());
+document.addEventListener("keydown", event => {
+  if (event.target.closest(interactive) || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    changeTheme(event.key === "ArrowRight" ? 1 : -1);
+  }
+});
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+function setMotion() { document.documentElement.dataset.motion = motionPreference.matches ? "off" : "on"; }
+setMotion();
+motionPreference.addEventListener("change", setMotion);
 renderCountdown();
 loadOffTime();
 
