@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08090c">
-<title>下班3.0｜今天幾點下班？</title>
-<meta property="og:title" content="下班3.0｜今天幾點下班？">
+<meta name="apple-mobile-web-app-title" content="下班 4.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>下班 4.0</title>
+<meta property="og:title" content="下班 4.0">
 <meta property="og:description" content="即時下班倒數、工時進度與今日行程。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://beidandow.github.io/work-time/">
@@ -374,8 +377,7 @@ body.bluelan {
 }
 .theme-picker button:focus-visible { outline:3px solid currentColor; outline-offset:2px; }
 @media (max-width:350px) { .theme-picker { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-.clock-in, .action-status { font-size:13px; line-height:1.6; }
-.clock-in { margin:16px 0 0; opacity:.7; }
+.action-status { font-size:13px; line-height:1.6; }
 .action-status { margin:10px 0 0; min-height:1.6em; }
 @media (prefers-reduced-motion:reduce) { .actions button { transition:none; } }
 
@@ -557,13 +559,39 @@ body.nephew{background:#e3f2ef;color:#294b4c}
  .nephew .page{padding:24px 16px}.nephew-photo{width:148px}
  .nephew-decor span{font-size:55px}
 }
-body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:0}body[data-rest-day="true"] #countdown,body[data-rest-day="true"] #clockIn,body[data-rest-day="true"] #liveProgress{display:none!important}
+body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:0}body[data-rest-day="true"] #countdown,body[data-rest-day="true"] #liveProgress{display:none!important}
 .nephew-gallery{display:none}
 .nephew .nephew-gallery{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 26px;max-width:360px}
 .nephew-gallery .nephew-photo{width:calc((100% - 16px)/2);margin:0;flex:1;min-width:0}
 .nephew-gallery .nephew-balloon{transform:rotate(3deg);border-radius:18px}
 .nephew-balloon img{border-radius:12px;height:auto;object-fit:contain}
 @media(max-width:350px){.nephew .nephew-gallery{gap:10px}.nephew-gallery .nephew-photo{padding:6px 6px 0}.nephew-photo figcaption{font-size:10px}}
+
+#overtime {
+  width:min(100%,380px); margin:10px auto 0; border:1px solid #8887;
+  background:#8882; border-radius:16px; font-size:14px; font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+#overtime summary {
+  display:flex; align-items:center; gap:10px; padding:0 16px;
+  min-height:50px; list-style:none; cursor:pointer; touch-action:manipulation;
+}
+#overtime summary::-webkit-details-marker {display:none}
+#otSummary {margin-left:auto}
+#overtime summary::after {
+  content:""; width:7px; height:7px; border:solid currentColor;
+  border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg);
+}
+#overtime[open] summary::after {transform:translateY(2px) rotate(225deg)}
+#overtime div {display:flex; align-items:center; justify-content:space-evenly; padding-bottom:10px; font-size:20px}
+#overtime button {
+  appearance:none; background:transparent; color:inherit; border:0; font:inherit;
+  font-size:26px; width:48px; height:48px; cursor:pointer; touch-action:manipulation;
+}
+#overtime button:disabled {opacity:.35}
+@media (display-mode:standalone) {
+  body {padding-bottom:env(safe-area-inset-bottom)}
+}
 </style>
 </head>
 
@@ -594,7 +622,15 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
     <h1 class="time" id="offTime">--:--</h1>
     <p class="countdown" id="countdown">讀取中…</p>
     <p class="updated" id="updated"></p>
-    <p class="clock-in" id="clockIn"></p><div id="liveProgress" hidden><div id="progressTrack"><progress id="workProgress" max="100" value="0" aria-label="工時進度"></progress></div><p id="progressText"></p></div><p id="offGreeting" aria-live="polite"></p>
+    <div id="liveProgress" hidden><div id="progressTrack"><progress id="workProgress" max="100" value="0" aria-label="工時進度"></progress></div><p id="progressText"></p></div><p id="offGreeting" aria-live="polite"></p>
+    <details id="overtime">
+      <summary>今日加班時間<span id="otSummary">0.0 hr</span></summary>
+      <div>
+        <button type="button" id="otMinus" aria-label="減少 30 分鐘" disabled>−</button>
+        <output id="otValue">0.0 hr</output>
+        <button type="button" id="otPlus" aria-label="增加 30 分鐘">＋</button>
+      </div>
+    </details>
     <div class="actions" role="group" aria-label="網頁操作">
       <button type="button" id="refreshButton">↻ 立即更新</button>
       <button type="button" id="pickThemeButton" aria-controls="themePicker" aria-expanded="false">☷ 選擇風格</button>
@@ -639,7 +675,7 @@ function applyTheme() {
   credit.textContent = "";
 const today = taipeiParts();
 const dateText = `${today.month}/${today.day}`;
-document.title = `下班3.0｜${dateText} 幾點下班？`;
+document.title = "下班 4.0";
 
 if (selectedTheme === "depp") {
   hero.hidden = false;
@@ -699,9 +735,55 @@ applyTheme();
 /* =========================================================
    台北時間
    ========================================================= */
-let offHour = null;
-let offMinute = null;
+let baseTimestamp = null;
 let offTimestamp = null;
+const overtimeKey = "work-time:overtime";
+let overtimeMinutes = 0;
+function taipeiDate() {
+  return new Date(Date.now() + 28800000).toISOString().slice(0,10);
+}
+function paintOvertime() {
+  const hours = (overtimeMinutes / 60).toFixed(1) + " hr";
+  document.getElementById("otSummary").textContent = hours;
+  document.getElementById("otValue").textContent = hours;
+  document.getElementById("otMinus").disabled = overtimeMinutes === 0;
+}
+function restoreOvertime() {
+  overtimeMinutes = 0;
+  try {
+    const saved = JSON.parse(localStorage.getItem(overtimeKey));
+    const minutes = saved?.overtime_minutes;
+    if (saved?.overtime_date === taipeiDate() && Number.isSafeInteger(minutes)
+        && minutes >= 0 && minutes % 30 === 0 && minutes < 1e11) {
+      overtimeMinutes = minutes;
+    }
+  } catch {}
+  paintOvertime();
+}
+function adjustOvertime(delta) {
+  if (displayedDate !== taipeiDate()) renderCountdown();
+  overtimeMinutes = Math.max(0, overtimeMinutes + delta);
+  try {
+    localStorage.setItem(overtimeKey, JSON.stringify({
+      overtime_date: displayedDate, overtime_minutes: overtimeMinutes
+    }));
+  } catch {
+    document.getElementById("actionStatus").textContent = "無法儲存，加班設定僅本次有效";
+  }
+  paintOvertime();
+  renderCountdown();
+}
+document.getElementById("otMinus").onclick = () => adjustOvertime(-30);
+document.getElementById("otPlus").onclick = () => adjustOvertime(30);
+window.addEventListener("storage", event => {
+  if (event.key === overtimeKey || event.key === null) {
+    restoreOvertime();
+    renderCountdown();
+  }
+});
+window.addEventListener("pageshow", event => {
+  if (event.persisted) { restoreOvertime(); renderCountdown(); loadOffTime(); }
+});
 let recordDate = null;
 let isLoading = false;
 
@@ -791,14 +873,13 @@ function renderRestDay() {
   const rest = isRestDay();
   document.body.dataset.restDay = String(rest);
   document.getElementById('countdown').hidden = rest;
-  document.getElementById('clockIn').hidden = rest;
   if (!rest) return false;
   resetMotionStatus();
   document.getElementById('offTime').textContent = '休息日';
   document.getElementById('offGreeting').textContent = '今天放鬆一下，工作日再繼續。';
   const now = taipeiParts();
   label.textContent = `${now.month}/${now.day} · 休息日`;
-  document.title = '下班3.0｜今天休息日';
+  document.title = "下班 4.0";
   extra.textContent = '';
   document.getElementById('updated').textContent = '';
   return true;
@@ -806,41 +887,43 @@ function renderRestDay() {
 let displayedDate = '';
 
 function renderCountdown() {
-  const dateKey = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const dateKey = taipeiDate();
   if (dateKey !== displayedDate) {
     const previousDate = displayedDate;
     displayedDate = dateKey;
+    restoreOvertime();
     applyTheme();
     if (previousDate) {
-      offHour = offMinute = offTimestamp = null;
+      baseTimestamp = offTimestamp = null;
       document.getElementById('offTime').textContent = '--:--';
       document.getElementById('countdown').textContent = '今日尚未打卡';
-      document.getElementById('clockIn').textContent = '';
       resetMotionStatus();
       if (!isRestDay()) loadOffTime();
     }
   }
   if (renderRestDay()) return;
 
-  if (offHour === null || offMinute === null) return;
-
-  if (offTimestamp === null) return;
-  const now = taipeiParts();
-  const todayString = `${now.year}-${String(now.month).padStart(2,"0")}-${String(now.day).padStart(2,"0")}`;
-  if (recordDate !== todayString && Date.now() >= offTimestamp) {
+  if (baseTimestamp === null) return;
+  // Always rebuild from the original shift, even after a Gist refresh.
+  const next = baseTimestamp + (recordDate === dateKey ? overtimeMinutes * 60000 : 0);
+  if (next !== offTimestamp) {
+    offTimestamp = next;
+    document.getElementById("offTime").textContent =
+      new Date(next + 28800000).toISOString().slice(11,16);
+  }
+  if (recordDate !== dateKey && Date.now() >= offTimestamp) {
     resetMotionStatus();
     offTimestamp = null;
-    offHour = offMinute = null;
+    baseTimestamp = null;
     document.getElementById("offTime").textContent = "--:--";
     document.getElementById("countdown").textContent = "今日尚未打卡";
-    document.getElementById("clockIn").textContent = "";
     return;
   }
   const remaining=Math.max(0,Math.ceil((offTimestamp-Date.now())/1000));
   const hh=String(Math.floor(remaining/3600)).padStart(2,"0"),mm=String(Math.floor(remaining%3600/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");
   paintCountdown(remaining,hh,mm,ss);
   celebrateShift(remaining);
-  const raw=window.worktimeLastData?.first_clock_in?.replace(":","");
+  const raw=window.worktimeLastData?.first_clock_in?.trim().replace(":","");
   if(raw&&/^\d{4}$/.test(raw)){
     const begin=Date.parse(recordDate+"T00:00:00+08:00")+(Number(raw.slice(0,2))*60+Number(raw.slice(2)))*60000;
     if(offTimestamp>begin){const percent=Math.max(0,Math.min(100,(Date.now()-begin)/(offTimestamp-begin)*100));
@@ -865,19 +948,19 @@ function parseClockin(data, nowMs) {
     if (!match || Number(match[1]) > 23 || Number(match[2]) > 59) throw new Error("打卡時間格式錯誤");
     return Number(match[1]) * 60 + Number(match[2]);
   }
-  const leave = minutes(data.leave_time);
+
   const start = minutes(data.first_clock_in);
   const midnight = Date.parse(`${data.date}T00:00:00+08:00`);
   if (!Number.isFinite(midnight) || new Date(midnight + 28800000).toISOString().slice(0,10) !== data.date) {
     throw new Error("打卡日期無效");
   }
-  const timestamp = midnight + (leave + (leave < start ? 1440 : 0)) * 60000;
+  const timestamp = midnight + (start + 9 * 60) * 60000;
   const todayString = new Date(nowMs + 28800000).toISOString().slice(0,10);
   const yesterdayString = new Date(nowMs + 28800000 - 86400000).toISOString().slice(0,10);
   if (data.date !== todayString && !(data.date === yesterdayString && timestamp > nowMs)) {
     throw new Error("今日尚未打卡");
   }
-  return {hh: Math.floor(leave / 60), mm: leave % 60, timestamp};
+  return {timestamp};
 }
 
 async function loadOffTime(manual = false) {
@@ -886,7 +969,6 @@ async function loadOffTime(manual = false) {
   isLoading = true;
   const button = document.getElementById("refreshButton");
   const status = document.getElementById("actionStatus");
-  const clockIn = document.getElementById("clockIn");
   button.disabled = true;
   button.textContent = "更新中…";
   if (manual) status.textContent = "正在讀取最新打卡資料…";
@@ -911,20 +993,8 @@ async function loadOffTime(manual = false) {
     window.worktimeFetchFailed = false;
     window.dispatchEvent(new CustomEvent("worktime:data", {detail:data}));
     const parsed = parseClockin(data, Date.now());
-    const hh = parsed.hh;
-    const mm = parsed.mm;
-    offTimestamp = parsed.timestamp;
+    baseTimestamp = parsed.timestamp;
     recordDate = data.date;
-    const startText = data.first_clock_in.trim().replace(":", "");
-    const nextDay = new Date(offTimestamp + 28800000).toISOString().slice(0,10) !== data.date;
-    clockIn.textContent = `${data.date} 上班 ${startText.slice(0,2)}:${startText.slice(2)}${nextDay ? " · 隔天下班" : ""}`;
-
-    offHour = hh;
-    offMinute = mm;
-
-    offTime.textContent =
-      `${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}`;
-
     renderCountdown();
 
     const now = taipeiParts();
@@ -940,8 +1010,7 @@ async function loadOffTime(manual = false) {
       window.dispatchEvent(new Event("worktime:network-error"));
     }
     resetMotionStatus();
-    offHour = offMinute = offTimestamp = null;
-    clockIn.textContent = "";
+    baseTimestamp = offTimestamp = null;
     offTime.textContent = "--:--";
     countdown.textContent = err.message === "今日尚未打卡" ? err.message : "暫時無法讀取下班時間";
     countdown.classList.add("error");
@@ -999,7 +1068,7 @@ document.getElementById("shareButton").addEventListener("click", async () => {
   const status = document.getElementById("actionStatus");
   try {
     if (navigator.share) {
-      await navigator.share({title:"下班3.0｜今天幾點下班？", url});
+      await navigator.share({title:"下班 4.0", url});
       status.textContent = "已完成分享操作";
     } else if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(url);
@@ -1033,6 +1102,6 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("online", () => loadOffTime());
 </script>
-<script src="activity.js" defer></script>
+<script src="activity.js?v=4" defer></script>
 </body>
 </html>
