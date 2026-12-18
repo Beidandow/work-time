@@ -1072,17 +1072,18 @@ swipeSurface.addEventListener("pointerdown", event => {
   gesture = {id:event.pointerId, x:event.clientX, y:event.clientY};
   swipeSurface.setPointerCapture(event.pointerId);
 });
-swipeSurface.addEventListener("pointermove", event => {
-  if (!gesture || gesture.id !== event.pointerId) return;
-  const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
-  if (Math.abs(dy) > 20 && Math.abs(dy) > Math.abs(dx)) gesture = null;
-});
 swipeSurface.addEventListener("pointerup", event => {
   if (!gesture || gesture.id !== event.pointerId) return;
   const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
   gesture = null;
   if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-    changeTheme(dx < 0 ? 1 : -1);
+    const advance = () => changeTheme(dx < 0 ? 1 : -1);
+    if (document.startViewTransition && document.documentElement.dataset.motion !== "off" &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.startViewTransition(advance);
+    } else {
+      advance();
+    }
   }
 });
 swipeSurface.addEventListener("pointercancel", () => { gesture = null; });
