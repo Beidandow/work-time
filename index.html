@@ -595,20 +595,27 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 
 /* Refreshed photo themes, December 2026. */
 .island .page {background:#075c68 url("https://images.unsplash.com/photo-1603477849227-705c424d1d80?auto=format&fit=crop&w=1920&q=85") center/cover no-repeat; padding:30vh 18px 36px}
-.island .card {background:rgba(4,47,57,.77);border:1px solid #ffffff66;margin:0 auto;color:#fff}
+.island .card {background:rgba(4,47,57,.38);border:1px solid #ffffff66;margin:0 auto;color:#fff}
 .island .label {color:#d2f6f0}
 .home .hsinchu-decor {display:none}
 .home .page {background:#d9cdbf url("https://images.unsplash.com/photo-1723257132099-bf6b62b8a9e0?auto=format&fit=crop&w=1920&q=85") center/cover no-repeat;padding:30vh 18px 36px}
-.home .card {background:rgba(38,34,30,.77);border-color:#ffffff66;margin:0 auto}
+.home .card {background:rgba(38,34,30,.38);border-color:#ffffff66;margin:0 auto}
 .home .label,.home .extra {color:#f6ead8}
 .japan .japan-scene {display:none}
 .japan .page {background:#263326 url("https://images.unsplash.com/photo-1763124478840-d389da62e167?auto=format&fit=crop&w=1920&q=85") center/cover no-repeat;padding:30vh 18px 36px}
-.japan .card {background:rgba(255,250,241,.88);margin:0 auto}
+.japan .card {background:rgba(255,250,241,.48);margin:0 auto}
 .japan .card::before {display:none}
 .depp .hero img {object-position:50% 25%}
 .bluelan .hero img {object-position:50% 30%}
 #credit a {color:inherit}
 @media(max-width:600px){.island .page,.home .page,.japan .page {background-position:center top;padding-top:40vh}}
+
+/* Let the photographs remain visible through the controls. */
+:is(.island,.home,.japan) .card {-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 40px #0002}
+:is(.island,.home,.japan) .daily-status,
+:is(.island,.home,.japan) #overtime {background:transparent}
+:is(.island,.home) .card {text-shadow:0 1px 4px #000b}
+.japan .card {text-shadow:0 1px 3px #fffc}
 </style>
 </head>
 
