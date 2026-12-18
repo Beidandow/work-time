@@ -458,13 +458,13 @@ body[data-off-duty=true] #progressTrack::after{display:none}
 
 
 /* Quiet travel themes: Thai gold and Japanese paper. */
-body.thailand{background:#123d35;color:#f7edcf}
-.thailand .page{background:radial-gradient(ellipse at 50% 0,#326c55 0,transparent 65%),#123d35}
-.thailand .page::before{content:"";position:absolute;bottom:0;left:0;right:0;height:190px;background:#c7a357;opacity:.12;clip-path:polygon(0 100%,0 85%,15% 85%,22% 65%,29% 85%,36% 85%,42% 60%,46% 60%,50% 8%,54% 60%,58% 60%,64% 85%,71% 85%,78% 65%,85% 85%,100% 85%,100% 100%)}
-.thailand .card{padding:48px 22px;border-top:1px solid #bca26b;border-bottom:1px solid #bca26b}
-.thailand .label{color:#e3ca91;letter-spacing:.16em;font-size:12px}
-.thailand .time{font-size:clamp(66px,21vw,100px);font-weight:500;letter-spacing:-.06em;margin:22px 0 28px}
-.thailand .actions button,.thailand .theme-picker button{border-color:#c0a97670;color:#f7edcf}
+body.island{background:#123d35;color:#f7edcf}
+.island .page{background:radial-gradient(ellipse at 50% 0,#326c55 0,transparent 65%),#123d35}
+.island .page::before{content:"";position:absolute;bottom:0;left:0;right:0;height:190px;background:#c7a357;opacity:.12;clip-path:polygon(0 100%,0 85%,15% 85%,22% 65%,29% 85%,36% 85%,42% 60%,46% 60%,50% 8%,54% 60%,58% 60%,64% 85%,71% 85%,78% 65%,85% 85%,100% 85%,100% 100%)}
+.island .card{padding:48px 22px;border-top:1px solid #bca26b;border-bottom:1px solid #bca26b}
+.island .label{color:#e3ca91;letter-spacing:.16em;font-size:12px}
+.island .time{font-size:clamp(66px,21vw,100px);font-weight:500;letter-spacing:-.06em;margin:22px 0 28px}
+.island .actions button,.island .theme-picker button{border-color:#c0a97670;color:#f7edcf}
 body.japan{background:#f4f0e7;color:#302e2b}
 .japan .page{background:repeating-linear-gradient(0deg,#68523403 0 1px,transparent 1px 5px),#f4f0e7}
 .japan .card{padding:48px 22px}
@@ -474,14 +474,14 @@ body.japan{background:#f4f0e7;color:#302e2b}
 .japan .actions button,.japan .theme-picker button{border-color:#b4ab9c;border-radius:4px}
 .japan .flip-digit{background:#ebe4d7;border:0;box-shadow:none;border-radius:3px}
 .japan #workProgress{color:#b74b3e}
-.thailand .updated,.japan .updated{margin-top:14px;opacity:.7}
-.thailand .page::after,.japan .page::after{display:none}
+.island .updated,.japan .updated{margin-top:14px;opacity:.7}
+.island .page::after,.japan .page::after{display:none}
 .extra:empty,.credit:empty,.action-status:empty{display:none}
 
 /* Illustrated travel scenes, kept behind the live content. */
-.thailand .page{background:#123d35 url("assets/thailand-collage.webp") center/cover fixed}
-.thailand .page::before{display:none}
-.thailand .card{background:rgba(9,46,41,.58);border:1px solid #d5b66b70;border-radius:22px;box-shadow:0 18px 80px #001c2540;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);margin:24px 0;padding:32px 22px}
+.island .page{background:#123d35 url("https://images.unsplash.com/photo-1603477849227-705c424d1d80?auto=format&fit=crop&w=1920&q=85") center/cover fixed}
+.island .page::before{display:none}
+.island .card{background:rgba(9,46,41,.58);border:1px solid #d5b66b70;border-radius:22px;box-shadow:0 18px 80px #001c2540;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);margin:24px 0;padding:32px 22px}
 .japan-scene{display:none;position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .japan .japan-scene{display:block}
 .japan-scene .landscape{width:100%;height:100%}
@@ -495,33 +495,33 @@ body.japan{background:#f4f0e7;color:#302e2b}
 html[data-motion=off] .japan-scene *,html[data-motion=off] .page *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.petals{display:none}}
 @media(max-width:600px){
- .thailand .page{padding:65vw 16px 30px;background-size:100% auto;background-position:center top;background-attachment:scroll;background-repeat:no-repeat}
- .thailand .card,.japan .card{width:min(100%,430px);margin:0;padding:28px 18px}
- .thailand .page{background-image:linear-gradient(to bottom,transparent 40vw,#123d35 67vw),url("assets/thailand-collage.webp")}
+ .island .page{padding:65vw 16px 30px;background-size:100% auto;background-position:center top;background-attachment:scroll;background-repeat:no-repeat}
+ .island .card,.japan .card{width:min(100%,430px);margin:0;padding:28px 18px}
+ .island .page{background-image:linear-gradient(to bottom,transparent 40vw,#123d35 67vw),url("https://images.unsplash.com/photo-1603477849227-705c424d1d80?auto=format&fit=crop&w=1920&q=85")}
  .japan .page{padding:120px 16px 30px}
  .japan-scene .landscape{width:170%;max-width:none;margin-left:-35%}
 }
 
 .thai-portrait,.thai-attribution{display:none}
-.thailand .thai-portrait{display:block;position:absolute;top:7%;left:6%;width:clamp(100px,14vw,190px);margin:0;z-index:1;text-align:center}
+.island .thai-portrait{display:block;position:absolute;top:7%;left:6%;width:clamp(100px,14vw,190px);margin:0;z-index:1;text-align:center}
 .thai-portrait img{display:block;width:100%;border:7px double #e5c477;border-radius:48% 48% 6px 6px;box-shadow:0 10px 35px #001a13aa}
 .thai-portrait figcaption{font-size:12px;margin-top:9px;color:#f7edcf;text-shadow:0 2px 8px #000}
-.thailand .thai-attribution{display:block;font-size:10px;line-height:1.7;opacity:.75;margin:18px 0 0}
+.island .thai-attribution{display:block;font-size:10px;line-height:1.7;opacity:.75;margin:18px 0 0}
 .thai-attribution a{color:inherit}
-@media(max-width:900px) and (min-width:601px){.thailand .thai-portrait{left:2%;width:100px}}
-@media(max-width:600px){.thailand .thai-portrait{top:14px;left:calc(50% - 40px);width:80px}.thai-portrait figcaption{font-size:9px}.thai-portrait img{border-width:4px}.thailand .page{background-image:url("assets/thailand-collage.webp")}}
+@media(max-width:900px) and (min-width:601px){.island .thai-portrait{left:2%;width:100px}}
+@media(max-width:600px){.island .thai-portrait{top:14px;left:calc(50% - 40px);width:80px}.thai-portrait figcaption{font-size:9px}.thai-portrait img{border-width:4px}.island .page{background-image:url("https://images.unsplash.com/photo-1603477849227-705c424d1d80?auto=format&fit=crop&w=1920&q=85")}}
 
 /* Hsinchu temple evening and a family-photo keepsake. */
-body.hsinchu{background:#281b25;color:#fff1d1}
-.hsinchu .page{background:#281b25 url("assets/hsinchu-temple.webp") center/cover fixed}
-.hsinchu .card{padding:32px 24px;margin:24px 0;background:rgba(38,18,24,.59);border:1px solid #e1b76690;border-radius:20px;box-shadow:0 20px 70px #13080c55;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-.hsinchu .label{color:#f4d08d;font-size:13px;letter-spacing:.16em}
-.hsinchu .time{font-size:clamp(68px,21vw,100px);font-weight:500;letter-spacing:-.06em;margin:22px 0 28px}
-.hsinchu .updated{margin-top:14px;opacity:.75}
-.hsinchu .extra{font-size:13px;letter-spacing:.08em;margin:24px 0 0;color:#f4d08d}
-.hsinchu .actions button,.hsinchu .theme-picker button{border-color:#dab47380}
+body.home{background:#281b25;color:#fff1d1}
+.home .page{background:#281b25 url("https://images.unsplash.com/photo-1723257132099-bf6b62b8a9e0?auto=format&fit=crop&w=1920&q=85") center/cover fixed}
+.home .card{padding:32px 24px;margin:24px 0;background:rgba(38,18,24,.59);border:1px solid #e1b76690;border-radius:20px;box-shadow:0 20px 70px #13080c55;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.home .label{color:#f4d08d;font-size:13px;letter-spacing:.16em}
+.home .time{font-size:clamp(68px,21vw,100px);font-weight:500;letter-spacing:-.06em;margin:22px 0 28px}
+.home .updated{margin-top:14px;opacity:.75}
+.home .extra{font-size:13px;letter-spacing:.08em;margin:24px 0 0;color:#f4d08d}
+.home .actions button,.home .theme-picker button{border-color:#dab47380}
 .hsinchu-decor{display:none;position:absolute;inset:0;pointer-events:none;z-index:1}
-.hsinchu .hsinchu-decor{display:block}
+.home .hsinchu-decor{display:block}
 .lantern{position:absolute;top:35px;width:56px;height:76px;border:2px solid #edbd68;border-radius:45%;background:repeating-linear-gradient(90deg,transparent 0 12px,#ffbd6925 12px 14px),radial-gradient(ellipse,#f78143,#b72e2e);box-shadow:0 0 38px #ffac4840;transform-origin:50% -35px;animation:lanternSway 5s ease-in-out infinite alternate}
 .lantern::before{content:"";position:absolute;left:50%;bottom:100%;height:36px;width:1px;background:#edbd68}
 .lantern::after{content:"";position:absolute;top:100%;left:45%;width:6px;height:26px;background:#e3b65e}
@@ -529,7 +529,7 @@ body.hsinchu{background:#281b25;color:#fff1d1}
 @keyframes lanternSway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 body.nephew{background:#e3f2ef;color:#294b4c}
 .nephew .page{background:radial-gradient(ellipse at 15% 20%,#fff2c9 0,transparent 45%),radial-gradient(ellipse at 85% 80%,#f7dbe1 0,transparent 45%),#d8eeec}
-.nephew .page::after,.hsinchu .page::after{display:none}
+.nephew .page::after,.home .page::after{display:none}
 .nephew .card{margin:24px 0;padding:28px 24px;background:rgba(255,255,249,.58);border:1px solid #ffffffc0;border-radius:32px;box-shadow:0 14px 60px #527d6d20;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .nephew-photo{display:none;position:relative;width:170px;margin:0 auto 26px;padding:8px 8px 0;background:#fffdf7;border-radius:85px 85px 18px 18px;box-shadow:0 8px 22px #537a6c25;transform:rotate(-3deg)}
 .nephew .nephew-photo{display:block}
@@ -553,8 +553,8 @@ body.nephew{background:#e3f2ef;color:#294b4c}
 .nephew-decor span:nth-child(6){top:45%;left:5%;color:#fffdf7;font-size:140px;animation-delay:-4s}
 @keyframes toyFloat{from{transform:translateY(-8px) rotate(-8deg)}to{transform:translateY(12px) rotate(8deg)}}
 @media(max-width:600px){
- .hsinchu .page{padding:65vw 16px 24px;background-size:100% auto;background-position:center top;background-attachment:scroll;background-repeat:no-repeat}
- .hsinchu .card,.nephew .card{margin:0;padding:26px 18px}
+ .home .page{padding:65vw 16px 24px;background-size:100% auto;background-position:center top;background-attachment:scroll;background-repeat:no-repeat}
+ .home .card,.nephew .card{margin:0;padding:26px 18px}
  .lantern{top:18px;width:28px;height:40px}.lantern::before{height:18px}.lantern::after{height:16px;width:3px}
  .nephew .page{padding:24px 16px}.nephew-photo{width:148px}
  .nephew-decor span{font-size:55px}
@@ -592,6 +592,23 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 @media (display-mode:standalone) {
   body {padding-bottom:env(safe-area-inset-bottom)}
 }
+
+/* Refreshed photo themes, December 2026. */
+.island .page {background:#075c68 url("https://images.unsplash.com/photo-1603477849227-705c424d1d80?auto=format&fit=crop&w=1920&q=85") center/cover no-repeat; padding:30vh 18px 36px}
+.island .card {background:rgba(4,47,57,.77);border:1px solid #ffffff66;margin:0 auto;color:#fff}
+.island .label {color:#d2f6f0}
+.home .hsinchu-decor {display:none}
+.home .page {background:#d9cdbf url("https://images.unsplash.com/photo-1723257132099-bf6b62b8a9e0?auto=format&fit=crop&w=1920&q=85") center/cover no-repeat;padding:30vh 18px 36px}
+.home .card {background:rgba(38,34,30,.77);border-color:#ffffff66;margin:0 auto}
+.home .label,.home .extra {color:#f6ead8}
+.japan .japan-scene {display:none}
+.japan .page {background:#263326 url("https://images.unsplash.com/photo-1763124478840-d389da62e167?auto=format&fit=crop&w=1920&q=85") center/cover no-repeat;padding:30vh 18px 36px}
+.japan .card {background:rgba(255,250,241,.88);margin:0 auto}
+.japan .card::before {display:none}
+.depp .hero img {object-position:50% 25%}
+.bluelan .hero img {object-position:50% 30%}
+#credit a {color:inherit}
+@media(max-width:600px){.island .page,.home .page,.japan .page {background-position:center top;padding-top:40vh}}
 </style>
 </head>
 
@@ -599,7 +616,7 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 <main class="page">
 <div class="hsinchu-decor" aria-hidden="true"><span class="lantern lantern-left"></span><span class="lantern lantern-right"></span></div>
 <div class="nephew-decor" aria-hidden="true"><span>✦</span><span>☁</span><span>✧</span><span>♡</span><span>✦</span><span>☁</span></div>
-<figure class="thai-portrait"><img src="assets/king-rama-x.webp" alt="泰皇拉瑪十世正式肖像"><figcaption>泰皇拉瑪十世</figcaption></figure>
+
 <div class="japan-scene" aria-hidden="true">
 <svg class="landscape" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMax slice">
 <defs><linearGradient id="jpSky" x2="0" y2="1"><stop stop-color="#bacdde"/><stop offset=".6" stop-color="#f2d9d2"/><stop offset="1" stop-color="#e6c1b2"/></linearGradient><linearGradient id="jpMountain" x2="0" y2="1"><stop stop-color="#72899e"/><stop offset="1" stop-color="#354e68"/></linearGradient></defs>
@@ -612,7 +629,7 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 <g fill="#f7ced5" stroke="#d598aa" stroke-width="2"><g transform="translate(70 130)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(130 105)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(175 50)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(220 135)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(280 125)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(235 190)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(310 205)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1380 110)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1310 140)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1260 170)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1190 135)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1170 215)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g></g></svg><div class="petals"><i style="--x:0%;--delay:-0s;--duration:12s;--sway:70px"></i><i style="--x:37%;--delay:-1.3s;--duration:13s;--sway:100px"></i><i style="--x:74%;--delay:-2.6s;--duration:14s;--sway:130px"></i><i style="--x:11%;--delay:-3.9000000000000004s;--duration:15s;--sway:160px"></i><i style="--x:48%;--delay:-5.2s;--duration:16s;--sway:190px"></i><i style="--x:85%;--delay:-6.5s;--duration:17s;--sway:70px"></i><i style="--x:22%;--delay:-7.800000000000001s;--duration:18s;--sway:100px"></i><i style="--x:59%;--delay:-9.1s;--duration:12s;--sway:130px"></i><i style="--x:96%;--delay:-10.4s;--duration:13s;--sway:160px"></i><i style="--x:33%;--delay:-11.700000000000001s;--duration:14s;--sway:190px"></i><i style="--x:70%;--delay:-13s;--duration:15s;--sway:70px"></i><i style="--x:7%;--delay:-14.3s;--duration:16s;--sway:100px"></i><i style="--x:44%;--delay:-15.600000000000001s;--duration:17s;--sway:130px"></i><i style="--x:81%;--delay:-16.900000000000002s;--duration:18s;--sway:160px"></i><i style="--x:18%;--delay:-18.2s;--duration:12s;--sway:190px"></i><i style="--x:55%;--delay:-19.5s;--duration:13s;--sway:70px"></i><i style="--x:92%;--delay:-20.8s;--duration:14s;--sway:100px"></i><i style="--x:29%;--delay:-22.1s;--duration:15s;--sway:130px"></i></div></div>
   <section class="hero" id="hero" hidden>
     <img id="heroImage"
-         src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Johnny_Depp-2821.jpg"
+         src="https://upload.wikimedia.org/wikipedia/commons/8/88/Johnny_Depp-2697.jpg"
          alt="Johnny Depp">
   </section>
 
@@ -639,7 +656,7 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
     <div class="theme-picker" id="themePicker" role="group" aria-label="選擇網頁風格" hidden></div>
     <p class="action-status" id="actionStatus" role="status" aria-live="polite"></p>
     <p class="extra" id="extra"></p>
-    <p class="credit" id="credit"></p><p class="thai-attribution">肖像：泰國公共關係部 · <a href="https://commons.wikimedia.org/wiki/File:King_Rama_X_official_(crop).png" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/th/" target="_blank" rel="noopener">CC BY 3.0 TH</a>（縮圖）</p>
+    <p class="credit" id="credit"></p>
   </section>
 </main>
 
@@ -652,7 +669,7 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 const GIST_RAW =
   "https://gist.githubusercontent.com/Beidandow/ae9a628b872d72ef0e019324ac6cadae/raw/clockin.json";
 
-const THEMES = ["depp", "minimal", "cyber", "retro", "bluelan", "circuit", "thailand", "japan", "hsinchu", "nephew"];
+const THEMES = ["depp", "minimal", "cyber", "retro", "bluelan", "circuit", "island", "japan", "home", "nephew"];
 
 /* 每次載入網頁隨機抽一個 Theme */
 const requestedTheme = new URLSearchParams(location.search).get("theme");
@@ -670,7 +687,7 @@ const themeName = document.getElementById("themeName");
 function applyTheme() {
   document.body.className = selectedTheme;
   hero.hidden = true;
-  heroImage.src = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Johnny_Depp-2821.jpg";
+  heroImage.src = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Johnny_Depp-2697.jpg";
   heroImage.alt = "Johnny Depp";
   credit.textContent = "";
 const today = taipeiParts();
@@ -681,7 +698,7 @@ if (selectedTheme === "depp") {
   hero.hidden = false;
   label.textContent = `${dateText} · 下班時間`;
   extra.textContent = "工作會結束。今晚會開始。";
-  credit.textContent = "Photo: Harald Krichel / Wikimedia Commons · CC BY-SA 3.0";
+  credit.innerHTML = 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Johnny_Depp-2697.jpg" target="_blank" rel="noopener">Harald Krichel</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · 顯示裁切及色調調整';
   themeName.textContent = "CINEMA";
 }
 
@@ -711,23 +728,25 @@ if (selectedTheme === "circuit") {
 
 if (selectedTheme === "bluelan") {
   hero.hidden = false;
-  heroImage.src = "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Lan_Cheng-lung_from_%22After_School%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2023_%2853348295349%29.jpg/960px-Lan_Cheng-lung_from_%22After_School%22_at_Red_Carpet_of_the_Tokyo_International_Film_Festival_2023_%2853348295349%29.jpg";
+  heroImage.src = "https://1.vikiplatform.com/pr/15860pr/353ab550f1.jpg?x=b";
   heroImage.alt = "藍正龍";
   label.textContent = `${dateText} · 下班時間`;
   extra.textContent = "時間到了，就帥氣收工。";
-  credit.textContent = "Photo: Dick Thomas Johnson / Wikimedia Commons · CC BY 2.0";
+  credit.textContent = "Photo: Rakuten Viki · 藍正龍";
   themeName.textContent = "BLUE LAN";
 }
 
-if (selectedTheme === "thailand" || selectedTheme === "japan") {
+if (selectedTheme === "island" || selectedTheme === "japan") {
+  credit.textContent = "Photo: Unsplash";
   label.textContent = `${dateText} · 下班時間`;
   extra.textContent = "";
-  themeName.textContent = selectedTheme === "thailand" ? "THAILAND" : "JAPAN";
+  themeName.textContent = selectedTheme === "island" ? "ISLAND" : "JAPAN";
 }
-if (selectedTheme === "hsinchu" || selectedTheme === "nephew") {
+if (selectedTheme === "home" || selectedTheme === "nephew") {
+  if (selectedTheme === "home") credit.textContent = "Photo: Unsplash";
   label.textContent = `${dateText} · 下班時間`;
-  extra.textContent = selectedTheme === "hsinchu" ? "城隍廟口，等你收工。" : "今日主角 · 小可愛";
-  themeName.textContent = selectedTheme === "hsinchu" ? "HSINCHU" : "LITTLE STAR";
+  extra.textContent = selectedTheme === "home" ? "把日子，過成喜歡的樣子。" : "今日主角 · 小可愛";
+  themeName.textContent = selectedTheme === "home" ? "NEW HOME" : "LITTLE STAR";
 }
 }
 applyTheme();
@@ -1032,7 +1051,7 @@ const themePicker = document.getElementById("themePicker");
 const pickThemeButton = document.getElementById("pickThemeButton");
 const themeLabels = {
   depp:"電影", minimal:"極簡", cyber:"科技",
-  retro:"復古", bluelan:"藍調", circuit:"電路板", thailand:"泰國", japan:"日本", hsinchu:"新竹城隍廟", nephew:"小可愛"
+  retro:"復古", bluelan:"藍調", circuit:"電路板", island:"海島度假", japan:"日本", home:"新房子", nephew:"小可愛"
 };
 function syncThemePicker() {
   for (const button of themePicker.querySelectorAll("button[data-theme]")) {
