@@ -121,46 +121,38 @@ body.depp {
 }
 
 /* =========================================================
-   THEME 2 — MINIMAL / APPLE-LIKE
-   ========================================================= */
-body.minimal {
-  background:#f5f5f2;
-  color:#111;
+   THEME 2 — SPACE ARCADE
+========================================================= */
+body.arcade {background:#0c0924;color:#f6f4ff}
+.arcade .page {
+  padding:36px 18px;
+  background:radial-gradient(circle at 12px 18px,#fff9 1px,transparent 1.5px) 0 0/97px 81px,
+    radial-gradient(circle at 40px 35px,#85edff 1px,transparent 1.5px) 0 0/143px 131px,
+    radial-gradient(ellipse at 50% 80%,#612078,#231754 50%,#090820 90%);
 }
-.minimal .page {
-  background:
-    radial-gradient(circle at 50% 20%,#fff 0,#f5f5f2 55%,#e9e9e5 100%);
+.arcade .page::after {
+  inset:auto -60% -10% ;height:38%;animation:none;
+  background:linear-gradient(#db5aff66 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,#db5aff66 1px,transparent 1px) 50% 0/45px 100%;
+  transform:perspective(230px) rotateX(55deg);border-top:2px solid #f786ff;
 }
-.minimal .card {
-  padding:52px 26px;
+.arcade .card {
+  min-width:0;background:#100e30ed;border:3px solid #86fff0;padding:22px clamp(12px,4vw,26px);
+  box-shadow:0 0 0 4px #160b38,0 0 0 6px #a779ff,0 10px 0 4px #6034aa,0 0 36px #8944ff80;
+  font-family:ui-monospace,Menlo,Consolas,monospace;
 }
-.minimal .label {
-  font-size:13px;
-  font-weight:650;
-  letter-spacing:.16em;
-  color:#777;
-}
-.minimal .time {
-  margin-top:18px;
-  font-size:clamp(88px,25vw,122px);
-  line-height:.95;
-  font-weight:700;
-  letter-spacing:-.075em;
-}
-.minimal .countdown {
-  margin-top:30px;
-  font-size:20px;
-  font-weight:600;
-}
-.minimal .updated { margin-top:10px; }
-.minimal .extra {
-  margin:42px auto 0;
-  padding-top:24px;
-  width:180px;
-  border-top:1px solid #ccc;
-  font-size:13px;
-  color:#777;
-}
+.arcade-hud {display:none}
+.arcade .arcade-hud {display:flex;align-items:center;justify-content:space-between;color:#ffdc71;font:bold 14px monospace;letter-spacing:.1em;margin-bottom:18px}
+.arcade-hud svg {width:65px;height:48px}
+.arcade .label {color:#7affec;letter-spacing:.12em;font-weight:700;font-size:14px}
+.arcade .time {font-size:clamp(48px,16vw,90px);line-height:1.25;letter-spacing:-.055em;text-shadow:0 4px #a95cff,0 7px #452d99}
+.arcade .countdown {color:#ffdf7a;font-weight:800;font-size:clamp(18px,5vw,24px);margin-top:8px}
+.arcade .updated {margin-top:7px;opacity:.72}
+.arcade #workProgress {color:#58ffcb;border-radius:0}
+.arcade #progressTrack {border-radius:0;outline:1px solid #9077cf;mask:repeating-linear-gradient(90deg,#000 0 4.5%,transparent 4.5% 5%)}
+.arcade .extra {color:#ff94c8;font-weight:bold;letter-spacing:.1em;margin:18px 0 0;font-size:14px}
+.arcade .daily-status,.arcade #overtime {border-radius:4px;border:1px solid #6054a1;background:#201c48}
+.arcade #credit:empty {display:none}
 
 /* =========================================================
    THEME 3 — CYBER HUD
@@ -605,7 +597,9 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 .japan .page {background:#263326 url("https://images.unsplash.com/photo-1763124478840-d389da62e167?auto=format&fit=crop&w=1920&q=85") center/cover no-repeat;padding:30vh 18px 36px}
 .japan .card {background:rgba(255,250,241,.48);margin:0 auto}
 .japan .card::before {display:none}
-.depp .hero img {object-position:50% 25%}
+.depp .hero {max-width:max(420px,62svh);margin:auto}
+.depp .hero img {object-position:50% 19%}
+@media(min-width:620px){.depp .hero {mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}}
 .bluelan .hero img {object-position:50% 30%}
 #credit a {color:inherit}
 @media(max-width:600px){.island .page,.home .page,.japan .page {background-position:center top;padding-top:40vh}}
@@ -642,12 +636,24 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 <g fill="#f7ced5" stroke="#d598aa" stroke-width="2"><g transform="translate(70 130)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(130 105)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(175 50)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(220 135)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(280 125)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(235 190)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(310 205)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1380 110)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1310 140)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1260 170)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1190 135)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1170 215)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g></g></svg><div class="petals"><i style="--x:0%;--delay:-0s;--duration:12s;--sway:70px"></i><i style="--x:37%;--delay:-1.3s;--duration:13s;--sway:100px"></i><i style="--x:74%;--delay:-2.6s;--duration:14s;--sway:130px"></i><i style="--x:11%;--delay:-3.9000000000000004s;--duration:15s;--sway:160px"></i><i style="--x:48%;--delay:-5.2s;--duration:16s;--sway:190px"></i><i style="--x:85%;--delay:-6.5s;--duration:17s;--sway:70px"></i><i style="--x:22%;--delay:-7.800000000000001s;--duration:18s;--sway:100px"></i><i style="--x:59%;--delay:-9.1s;--duration:12s;--sway:130px"></i><i style="--x:96%;--delay:-10.4s;--duration:13s;--sway:160px"></i><i style="--x:33%;--delay:-11.700000000000001s;--duration:14s;--sway:190px"></i><i style="--x:70%;--delay:-13s;--duration:15s;--sway:70px"></i><i style="--x:7%;--delay:-14.3s;--duration:16s;--sway:100px"></i><i style="--x:44%;--delay:-15.600000000000001s;--duration:17s;--sway:130px"></i><i style="--x:81%;--delay:-16.900000000000002s;--duration:18s;--sway:160px"></i><i style="--x:18%;--delay:-18.2s;--duration:12s;--sway:190px"></i><i style="--x:55%;--delay:-19.5s;--duration:13s;--sway:70px"></i><i style="--x:92%;--delay:-20.8s;--duration:14s;--sway:100px"></i><i style="--x:29%;--delay:-22.1s;--duration:15s;--sway:130px"></i></div></div>
   <section class="hero" id="hero" hidden>
     <img id="heroImage"
-         src="https://upload.wikimedia.org/wikipedia/commons/8/88/Johnny_Depp-2697.jpg"
+         src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Johnny_Depp_%2221_Jump_Street%22_(1987_FOX_press_photo).jpg"
          alt="Johnny Depp">
   </section>
 
   <section class="card">
 <div class="nephew-gallery" aria-label="小可愛相簿"><figure class="nephew-photo"><span class="photo-star" aria-hidden="true">✦</span><img src="assets/nephew-portrait.webp" alt="今天的小主角" width="326" height="425"><figcaption>今天也要開心收工</figcaption></figure><figure class="nephew-photo nephew-balloon"><img src="assets/nephew-balloon.png" alt="小可愛拿著藍色造型氣球" width="303" height="504"><figcaption>帶著氣球，一起去玩</figcaption></figure></div>
+    <div class="arcade-hud" aria-hidden="true">
+      <span>1UP</span>
+      <svg viewBox="0 0 26 20" shape-rendering="crispEdges">
+        <path fill="#ffdc71" d="M2 2h1v1h1v1H3v1H2V4H1V3h1zm21 6h1v1h1v1h-1v1h-1v-1h-1V9h1z"/>
+        <path fill="#62efe6" d="M12 0h2v3h2v6h2v2h2v5h-4v-2h-6v2H6v-5h2V9h2V3h2z"/>
+        <path fill="#fefaff" d="M12 2h2v3h1v7h-4V5h1z"/>
+        <path fill="#38298d" d="M12 6h2v3h-2z"/>
+        <path fill="#ff609e" d="M6 12h2v4H6zm12 0h2v4h-2zm-7 2h4v3h-1v2h-2v-2h-1z"/>
+        <path fill="#ffde64" d="M12 14h2v3h-2z"/>
+      </svg>
+      <span style="color:#ff629a">♥♥♥</span>
+    </div>
     <p class="label" id="label">TODAY · 下班時間</p>
     <h1 class="time" id="offTime">--:--</h1>
     <p class="countdown" id="countdown">讀取中…</p>
@@ -677,10 +683,11 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 const GIST_RAW =
   "https://gist.githubusercontent.com/Beidandow/ae9a628b872d72ef0e019324ac6cadae/raw/clockin.json";
 
-const THEMES = ["depp", "minimal", "cyber", "retro", "bluelan", "circuit", "island", "japan", "home", "nephew"];
+const THEMES = ["depp", "arcade", "cyber", "retro", "bluelan", "circuit", "island", "japan", "home", "nephew"];
 
 /* 每次載入網頁隨機抽一個 Theme */
-const requestedTheme = new URLSearchParams(location.search).get("theme");
+const themeParam = new URLSearchParams(location.search).get("theme");
+const requestedTheme = themeParam === "minimal" ? "arcade" : themeParam;
 let selectedTheme = THEMES.includes(requestedTheme) ? requestedTheme : THEMES[Math.floor(Math.random() * THEMES.length)];
 document.body.className = selectedTheme;
 
@@ -695,7 +702,7 @@ const themeName = document.getElementById("themeName");
 function applyTheme() {
   document.body.className = selectedTheme;
   hero.hidden = true;
-  heroImage.src = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Johnny_Depp-2697.jpg";
+  heroImage.src = "https://upload.wikimedia.org/wikipedia/commons/c/c0/Johnny_Depp_%2221_Jump_Street%22_(1987_FOX_press_photo).jpg";
   heroImage.alt = "Johnny Depp";
   credit.textContent = "";
 const today = taipeiParts();
@@ -706,14 +713,14 @@ if (selectedTheme === "depp") {
   hero.hidden = false;
   label.textContent = `${dateText} · 下班時間`;
   extra.textContent = "工作會結束。今晚會開始。";
-  credit.innerHTML = 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Johnny_Depp-2697.jpg" target="_blank" rel="noopener">Harald Krichel</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · 顯示裁切及色調調整';
+  credit.innerHTML = 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Johnny_Depp_%2221_Jump_Street%22_(1987_FOX_press_photo).jpg" target="_blank" rel="noopener">FOX · 21 Jump Street (1987)</a>';
   themeName.textContent = "CINEMA";
 }
 
-if (selectedTheme === "minimal") {
-  label.textContent = `${dateText} 幾點下班？`;
-  extra.textContent = "準時下班，明天再拚。";
-  themeName.textContent = "MINIMAL";
+if (selectedTheme === "arcade") {
+  label.textContent = `STAGE ${dateText} · 下班時間`;
+  extra.textContent = "★ 今日任務・準時下班 ★";
+  themeName.textContent = "ARCADE";
 }
 
 if (selectedTheme === "cyber") {
@@ -1051,7 +1058,7 @@ async function loadOffTime(manual = false) {
 
 // 快速選擇十種風格。
 const themeLabels = {
-  depp:"電影", minimal:"極簡", cyber:"科技", retro:"復古", bluelan:"藍調",
+  depp:"電影", arcade:"太空街機", cyber:"科技", retro:"復古", bluelan:"藍調",
   circuit:"電路板", island:"海島度假", japan:"日本", home:"新房子", nephew:"小可愛"
 };
 function changeTheme(direction) {
