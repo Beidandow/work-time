@@ -14,7 +14,7 @@
   style.textContent = [
     ".daily-status{width:min(100%,380px);margin:20px auto 0;padding:18px 14px;border-radius:16px;border:1px solid #8887;background:#8882;color:inherit}",
     ".daily-status h2{font-size:13px;font-weight:600;opacity:.75;margin:0 0 10px}",
-    ".daily-status .current-status{font-size:clamp(20px,6vw,26px);font-weight:750;line-height:1.4;margin:0}",
+    ".daily-status .current-status{font-size:clamp(20px,6vw,26px);font-weight:750;line-height:1.4;margin:0;white-space:pre-line;overflow-wrap:anywhere}",
     ".daily-status .help{font-size:12px;line-height:1.6;margin:10px 0 0;opacity:.75}",
     ".daily-status[data-state=active]{border-color:currentColor}",
     ".daily-status[data-state=error] .current-status{font-size:18px;opacity:.85}"
@@ -59,7 +59,7 @@
     // 支援既有預設值 mahjong/gym/pass，也支援捷徑直接送出的自訂文字。
     // 內容一律用 textContent 呈現，避免把使用者輸入當作 HTML 執行。
     const rawActivity = typeof data.activity === "string"
-      ? data.activity.replace(/[\u0000-\u001f\u007f]/g, " ").trim()
+      ? data.activity.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ").trim()
       : "";
     const isPreset = Object.prototype.hasOwnProperty.call(labels, rawActivity);
     const activityText = isPreset ? labels[rawActivity]
