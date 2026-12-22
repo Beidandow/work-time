@@ -157,46 +157,46 @@ body.arcade {background:#0c0924;color:#f6f4ff}
 /* =========================================================
    THEME 3 — CYBER HUD
    ========================================================= */
-body.cyber {
+body.ai {
   background:#020609;
   color:#9dffd7;
 }
-.cyber .page {
+.ai .page {
   background:
     linear-gradient(rgba(75,255,190,.035) 1px,transparent 1px),
     linear-gradient(90deg,rgba(75,255,190,.035) 1px,transparent 1px),
     radial-gradient(circle at 50% 45%,#0b2621 0,#03100e 38%,#020609 72%);
   background-size:24px 24px,24px 24px,auto;
 }
-.cyber .card {
+.ai .card {
   border:1px solid rgba(119,255,210,.35);
   padding:38px 24px 32px;
   box-shadow:0 0 35px rgba(90,255,200,.08),inset 0 0 30px rgba(90,255,200,.03);
 }
-.cyber .card:before,
-.cyber .card:after {
+.ai .card:before,
+.ai .card:after {
   content:"";
   position:absolute;
   width:34px;
   height:34px;
   border-color:#71ffd0;
 }
-.cyber .card:before {
+.ai .card:before {
   left:-1px; top:-1px;
   border-left:3px solid;
   border-top:3px solid;
 }
-.cyber .card:after {
+.ai .card:after {
   right:-1px; bottom:-1px;
   border-right:3px solid;
   border-bottom:3px solid;
 }
-.cyber .label {
+.ai .label {
   font-family:Consolas,monospace;
   font-size:12px;
   letter-spacing:.2em;
 }
-.cyber .time {
+.ai .time {
   margin-top:22px;
   font-family:Consolas,"Courier New",monospace;
   font-size:clamp(72px,21vw,100px);
@@ -205,16 +205,28 @@ body.cyber {
   letter-spacing:-.06em;
   text-shadow:0 0 18px rgba(100,255,205,.32);
 }
-.cyber .countdown {
+.ai .countdown {
   margin-top:28px;
   font-family:Consolas,monospace;
   font-size:17px;
 }
-.cyber .updated {
+.ai .updated {
   margin-top:11px;
   font-family:Consolas,monospace;
 }
-.cyber .extra {
+#aiTip{display:none}
+.ai .page{background:radial-gradient(ellipse at 10% 15%,#16405b,transparent 56%),radial-gradient(ellipse at 95% 85%,#392a68,transparent 55%),#070e20;padding:24px 16px}
+.ai .card{background:#080f23cc;border-color:#89dbff55;border-radius:22px;padding:25px 20px 20px;color:#e2faff;min-width:0}
+.ai .card:before,.ai .card:after{display:none}
+.ai .time{margin-top:14px;text-shadow:0 0 25px #79e8ff40}
+.ai .countdown{margin-top:16px}
+.ai #aiTip{display:block;text-align:left;border-top:1px solid #aadaff40;margin:20px 0 16px;padding:16px 0 0;min-height:180px}
+#aiTip header{display:flex;align-items:center;gap:8px;color:#78e6ff;font-size:13px}
+#aiCount{margin-left:auto;color:#c9baff;font:12px monospace}
+#aiTip h2{font-size:19px;line-height:1.4;color:white;margin:10px 0 6px}
+#aiTip p{font-size:15px;line-height:1.68;margin:0;color:#c9daee;overflow-wrap:anywhere}
+@media(max-width:370px){.ai .card{padding:20px 14px}.ai .page{padding:18px 10px}}
+.ai .extra {
   margin-top:30px;
   font-family:Consolas,monospace;
   font-size:11px;
@@ -685,6 +697,13 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
     <h1 class="time" id="offTime">--:--</h1>
     <p class="countdown" id="countdown">讀取中…</p>
     <p class="updated" id="updated"></p>
+    <aside id="aiTip" aria-label="AI 小知識">
+      <header><svg aria-hidden="true" viewBox="0 0 36 28" width="32" height="26" fill="currentColor">
+        <path d="M4 6L18 4 32 14 18 24 4 6 18 14 4 22 18 24M4 22L18 4M18 14H32" stroke="currentColor" opacity=".7" fill="none"/>
+        <circle cx="4" cy="6" r="3"/><circle cx="4" cy="22" r="3"/><circle cx="18" cy="4" r="3"/><circle cx="18" cy="14" r="3"/><circle cx="18" cy="24" r="3"/><circle cx="32" cy="14" r="3"/>
+      </svg><b id="aiTopic"></b><span id="aiCount"></span></header>
+      <h2></h2><p></p>
+    </aside>
     <figure class="gpio-compare" aria-label="Open-Drain 與 Push-Pull 輸出比較">
       <h2>GPIO OUTPUT · 輸出架構比較</h2>
       <div class="gpio-columns">
@@ -758,11 +777,11 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 const GIST_RAW =
   "https://gist.githubusercontent.com/Beidandow/ae9a628b872d72ef0e019324ac6cadae/raw/clockin.json";
 
-const THEMES = ["depp", "arcade", "cyber", "retro", "bluelan", "circuit", "island", "japan", "home", "nephew"];
+const THEMES = ["depp", "arcade", "ai", "retro", "bluelan", "circuit", "island", "japan", "home", "nephew"];
 
 /* 每次載入網頁隨機抽一個 Theme */
 const themeParam = new URLSearchParams(location.search).get("theme");
-const requestedTheme = themeParam === "minimal" ? "arcade" : themeParam;
+const requestedTheme = themeParam === "minimal" ? "arcade" : themeParam === "cyber" ? "ai" : themeParam;
 let selectedTheme = THEMES.includes(requestedTheme) ? requestedTheme : THEMES[Math.floor(Math.random() * THEMES.length)];
 document.body.className = selectedTheme;
 
@@ -821,7 +840,127 @@ setInterval(() => {
       Date.now() - knowledgeChangedAt >= 60000) rotateCircuitKnowledge();
 }, 1000);
 
+const aiCards = [["模型原理","Token 怎麼算？","模型把文字切成小單位。同一句話換成英文或程式碼，Token 數可能差很多。"],
+["模型原理","上下文有多長？","輸入文件、對話紀錄和回答都會占用空間。長文件先挑相關章節，留空間給答案。"],
+["模型原理","模型為何會編出頁碼？","語言模型能生成看似合理的引用。請它附上原句，再回原檔搜尋確認。"],
+["模型原理","什麼是注意力？","讀到「它過熱了」時，注意力機制能讓模型結合前文的元件名稱來理解「它」。"],
+["模型原理","溫度調低有什麼用？","支援溫度設定的模型通常會更集中選擇高機率詞。結果較一致，仍可能答錯。"],
+["模型原理","多模態能做什麼？","同時提供接線照片和量測表，請模型逐一配對測點，並圈出看不清的標籤。"],
+["模型原理","微調適合什麼任務？","手上有大量一致的分類範例時，可試著微調模型，再用沒看過的案例驗收。"],
+["模型原理","蒸餾怎麼教小模型？","用較強模型的示範答案訓練小模型。驗收時要特別檢查示範中的錯誤有沒有被學走。"],
+["模型原理","為何每次回答都不同？","產生下一個詞時，模型可能從多個候選項抽樣。比較提示詞時，每版多跑幾次。"],
+["模型原理","推論是什麼？","訓練會調整模型參數。用訓練好的模型讀取一封信並產生摘要，就是一次推論。"],
+["AI 硬體","權重需要多少記憶體？","80 億個參數以每個 2 bytes 儲存，光權重約 16 GB。執行時還得另留快取空間。"],
+["AI 硬體","量化省了什麼？","把權重從 16 位元壓到 4 位元，原始位元數剩四分之一。實際用量還包含縮放參數。"],
+["AI 硬體","KV Cache 為何會變大？","模型保留前文的鍵和值來減少重算。使用完整注意力時，對話越長，快取通常越大。"],
+["AI 硬體","第一個字等多久？","用 TTFT 衡量送出請求到首個 Token 出現的時間。測試長文件時，記得固定輸入長度。"],
+["AI 硬體","每秒能吐幾個字？","生成速度常用 tokens/s 表示。比較兩個模型時也量完整回答的秒數，避免切詞差異誤導。"],
+["AI 硬體","批次處理的代價","把多筆請求一起運算能提高總吞吐量，但等待湊批可能讓第一位使用者等更久。"],
+["AI 硬體","頻寬為何影響生成？","逐字生成時，運算單元反覆讀取權重。若資料供應跟不上，增加算力也難以等比例加速。"],
+["AI 硬體","NPU 能跑整個模型嗎？","先查執行環境的算子支援表。部分運算若回到 CPU，資料搬移也會耗時。"],
+["AI 硬體","測試長時間推論","請 AI 將每分鐘的溫度、時脈與生成速度畫在同一時間軸，找出速度下降的起點。"],
+["AI 硬體","怎麼比較每次推論耗能？","平均功率乘執行秒數得到焦耳。固定輸入和輸出長度，再比較兩台裝置的結果。"],
+["知識檢索","RAG 如何查手冊？","系統先找相關段落，再交給模型作答。答案有誤時，先看它究竟拿到了哪幾段。"],
+["知識檢索","向量搜尋能找同義詞","把問題和文件轉成向量後，可用相似程度排序。搜尋「開不了機」也可能找到「啟動失敗」。"],
+["知識檢索","料號適合精確搜尋","兩顆 IC 只差一個尾碼，規格可能不同。先篩完整料號，再請 AI 找對應功能。"],
+["知識檢索","切文件別切掉表頭","把規格表分段時，每段保留欄名、單位和測試條件，避免模型把典型值當成上限。"],
+["知識檢索","混合搜尋怎麼用？","同時查錯誤碼和現象描述，再合併結果。前者抓精確字串，後者補上措辭不同的案例。"],
+["知識檢索","重排能改善什麼？","先快速取回 20 段候選資料，再逐段評估與問題的關聯，挑出最有用的 3 段。"],
+["知識檢索","檢索數量怎麼調？","拿同一批問題分別取回 3、5、10 段，記錄正確段落是否入選，以及回答耗時。"],
+["知識檢索","避免引用舊版文件","為每份文件加上版本與生效日。搜尋前先篩適用版本，追查歷史問題時再放寬範圍。"],
+["知識檢索","測試找不到答案的情況","在驗收題裡放一題文件沒提過的問題，確認系統會回答「資料不足」並列出缺口。"],
+["知識檢索","引用能回到原文嗎？","要求每個結論附文件名、章節及一句原文。若 PDF 頁碼不同，再補上表格編號。"],
+["Agent Skills","什麼值得做成 Skill？","同一套工作每週都要重講，就把輸入、步驟與驗收條件整理成可重用的操作說明。"],
+["Agent Skills","SKILL.md 寫什麼？","在支援 Agent Skills 的工具中，用名稱與描述說明用途，內文再寫步驟和範例。"],
+["Agent Skills","讓 AI 選對技能","描述裡寫「比較兩份 BOM，列出新增、刪除和替代料」，比「協助處理文件」更容易辨識。"],
+["Agent Skills","參考資料按需讀取","把冗長欄位表放進 references 目錄，主說明註明遇到哪些欄位才需要查表。"],
+["Agent Skills","把計算交給腳本","讓 AI 辨認欄位，再由固定腳本算失敗率。用 2 次失敗、100 次測試驗收，應得到 2%。"],
+["Agent Skills","技能也要有反例","替翻譯技能附上「只問縮寫含義時，先解釋縮寫」的案例，減少整段誤翻。"],
+["Agent Skills","工具呼叫如何運作？","模型提出工具名稱與參數，由應用程式執行。判定成功前，先看工具實際回傳的結果。"],
+["Agent Skills","設計停止條件","替自動分析流程寫明「缺少板號就列入待查，繼續下一筆」，避免反覆猜測同一欄。"],
+["Agent Skills","批次修改先預覽","要求代理先列出原檔名、新檔名與衝突項目。確認對照表後，再執行批次改名。"],
+["Agent Skills","技能更新怎麼驗收？","保存一組正常、缺欄、重複和空白輸入。每次改完步驟，都用同一組資料回測。"],
+["提示技巧","先說答案給誰看","試著輸入「寫給主管，限三行，依序交代影響、目前證據、需要的決定。」"],
+["提示技巧","給一個完成範例","先示範「Port 1｜Pass｜100 次」，再請 AI 把其餘紀錄轉成相同格式。"],
+["提示技巧","讓 AI 先補問","「開始前只問最多兩個會改變結論的問題，其餘假設列在文末。」"],
+["提示技巧","要求可推翻的假設","「提出三個可能原因，每個原因都附一項能排除它的測試和預期結果。」"],
+["提示技巧","控制修改範圍","「只調整第二段語氣。保留其餘段落、所有數字、型號和原本的換行。」"],
+["提示技巧","拆開事實與推測","「把紀錄分成已觀察、合理推測、仍待確認三欄。每項觀察附上行號。」"],
+["提示技巧","先訂比較標準","「先列成本、工時、可逆性三項指標，再用同一套標準比較 A、B 方案。」"],
+["提示技巧","讓術語更好懂","「先用一句白話解釋，再給工程定義，最後指出比喻在哪個地方會失準。」"],
+["提示技巧","逼出邊界案例","「列出規則剛好成立、略低於門檻、略高於門檻的三筆輸入和預期輸出。」"],
+["提示技巧","把長對話交接出去","「整理目前目標、已排除原因、有效設定與下一步，保留指令原文，讓新對話可接手。」"],
+["硬體實戰","比對兩版 BOM","「以位號為鍵，列出新增、移除、改值及改料號的元件。另列未上件狀態的變化。」"],
+["硬體實戰","讀示波器截圖","「先抄錄各通道刻度、探棒倍率與游標值。看不清的欄位留空，再計算時間差。」"],
+["硬體實戰","整理上電順序","「以第一條電源達到額定值 90% 為零點，列出其餘電源達到各自 90% 的相對時間。」"],
+["硬體實戰","檢查規格適用條件","「把精度規格旁的溫度、輸入範圍與註腳一起摘出，再比對我的實測條件。」"],
+["硬體實戰","比較兩種電流讀值","「以探棒讀值為參考，先統一成 mA，再算兩者差值和相對誤差。參考值為零時標為無法計算。」"],
+["硬體實戰","設計交叉測試","「兩台電腦、兩條線、同一台 DUT，排出四組測試，讓相鄰兩組只改變一個變因。」"],
+["硬體實戰","檢查原理圖跨頁訊號","「先列出每頁的網路名稱與接腳編號，再標出只差底線或數字的名稱，供人工核對。」"],
+["硬體實戰","找出規格版本差異","「比對新舊手冊的電氣特性表，列出上下限、單位及註腳變動，忽略排版差異。」"],
+["硬體實戰","把量測變成測試計畫","「將需求拆成設備、接線、前置條件、操作、判定標準。未提供的門檻標成待確認。」"],
+["硬體實戰","準備供應商提問","「根據量測紀錄整理最短重現步驟，最後只問一項需要原廠確認的時序要求。」"],
+["Log 分析","先找第一個分歧","「對齊成功與失敗的開機紀錄，忽略時間戳差異，找出第一個不同事件及前後五行。」"],
+["Log 分析","區分失敗與沒資料","「每輪分為成功、明確失敗、紀錄中斷。第三類單獨統計，列出對應輪次。」"],
+["Log 分析","找最長連續失敗","「按輪次排序，列出最長連敗的起點、終點與板號。遇到缺號就中斷計算。」"],
+["Log 分析","同一輪只算一次","「同一輪出現多行 timeout 時，分別統計錯誤行數及受影響輪數。」"],
+["Log 分析","分析重開機耗時","「配對每輪的開始和就緒事件，計算中位數與第 95 百分位，另列未完成的輪次。」"],
+["Log 分析","對齊兩台設備時間","「找出兩份紀錄共有的事件，估算時鐘偏移，再用第二個共同事件檢查偏移是否改變。」"],
+["Log 分析","查出偶發降速","「按 Port 整理預期速率與實際協商速率，列出降速輪次，並把未連線獨立分類。」"],
+["Log 分析","合併相似錯誤","「保留錯誤碼，將時間戳與流水號換成固定符號，再依訊息分組，每組保留一行原文。」"],
+["Log 分析","比較不同測試批次","「每批都列失敗數、總測試數與失敗率。合計時用總失敗數除以總測試數。」"],
+["Log 分析","找出沉默區間","「計算相鄰訊息的時間差，列出間隔最長的五段，以及各段前後的最後與第一筆訊息。」"],
+["程式開發","製作最小重現案例","「移除與錯誤無關的模組，保留能觸發相同例外的最短程式和一筆假資料。」"],
+["程式開發","先寫失敗測試","「先寫能重現這個 bug 的測試，確認舊版會失敗，再修改程式並重跑。」"],
+["程式開發","讀懂錯誤堆疊","「從最後一行例外往回找，指出第一個屬於我程式的呼叫位置，以及當時要檢查的變數。」"],
+["程式開發","審查程式差異","「只看這次 diff，按影響程度列出可能退化的行為，每項附觸發條件與驗證方式。」"],
+["程式開發","測跨日時間","「替下班倒數寫三個測試，涵蓋午夜前一分鐘、剛好午夜，以及加班跨日。」"],
+["程式開發","測試無限輪播","「從第一張往回滑，再從最後一張往前滑。驗證索引、畫面和標題都同步變動。」"],
+["程式開發","讓 JSON 可以驗證","「定義必填欄位、型別和允許值，再給一筆合法與一筆缺欄範例，用驗證器檢查。」"],
+["程式開發","處理大型文字檔","「把一次讀完整檔改成逐行處理，保留原始行號。用同一份小檔比對兩版結果。」"],
+["程式開發","讓重跑更安全","「同一份輸入連跑兩次，第二次不能新增重複紀錄。請先說明用哪個欄位判斷重複。」"],
+["程式開發","模擬網路異常","「用假回應分別模擬逾時、空內容和格式錯誤，確認畫面保留上一次有效資料。」"],
+["資料判讀","平均數會藏住什麼？","請 AI 同時列平均值、中位數及最大值。若差距很大，再查看最慢的幾筆原始資料。"],
+["資料判讀","百分比與百分點","失敗率從 4% 降到 3%，下降 1 個百分點，相對降幅 25%。請 AI 報告時標明用哪一種。"],
+["資料判讀","分類準確率的陷阱","100 筆只有 1 筆異常，全部猜正常也有 99% 準確率。再問 AI 漏掉幾筆異常。"],
+["資料判讀","看懂召回率","實際有 20 筆異常，模型抓到 15 筆，召回率為 75%。想減少漏報，就追蹤這項指標。"],
+["資料判讀","看懂精確率","模型發出 10 次警報，只有 7 次真的異常，精確率為 70%。再請它整理另外 3 次誤報。"],
+["資料判讀","避免資料洩漏到考題","把同一塊板子的連續紀錄放在同一組，再分訓練與測試資料，檢查模型能否辨認新板子。"],
+["資料判讀","小樣本別只報百分比","「將 1/2 與 50/100 同時顯示成次數和比例，提醒讀者兩者的樣本量差異。」"],
+["資料判讀","找出離群值","「標出偏離同組中位數最遠的五筆，保留原值與列號，先查量測條件再決定是否排除。」"],
+["資料判讀","檢查單位混用","「先列出欄位裡出現的所有單位，再統一換算。沒有單位的資料獨立列出。」"],
+["資料判讀","圖表選哪種？","看時間趨勢用折線圖，看數值分布用直方圖。請 AI 用同一組資料各畫一次，比較能看出什麼。"],
+["工作效率","把會議變成追蹤表","「列出決議、負責人、期限和未決問題。會議沒指派的人員請留白。」"],
+["工作效率","看懂供應商回信","「把對方已承諾、僅建議、仍未回覆的內容分開，每項附原文一句。」"],
+["工作效率","英文信件兩種語氣","「同一段話寫成正式郵件和美式口語各一版，保留型號、數值與原本的不確定程度。」"],
+["工作效率","避免翻譯改變承諾","「逐句核對 may、should、must 的語氣，指出譯文中把建議寫成強制要求的地方。」"],
+["工作效率","從截圖擷取表格","「先逐格轉成 TSV，保留空格與前導零。辨識不清的字用問號標記，方便貼進試算表核對。」"],
+["工作效率","整理一週進度","「按成果、風險、下週行動整理工作紀錄。相同問題只保留最新狀態，附最後更新日期。」"],
+["工作效率","準備簡報問答","「扮演設計審查委員，根據這頁圖表提出三個質疑，逐題指出缺少哪項證據。」"],
+["工作效率","練習主動回想","「根據這段筆記一次只問一題，等我回答後再訂正，最後用不同情境重考答錯的概念。」"],
+["工作效率","把筆記轉成複習卡","「每張卡只考一個概念，正面放問題，背面放答案和一個容易混淆的反例。」"],
+["工作效率","核對摘要有沒有漏項","「從原文抽出所有日期、數值和否定句，逐項檢查摘要是否遺漏或改變意思。」"]];
+const aiIds = aiCards.map((_, i) => i);
+const aiKey = 'work-time:ai:v1';
+let aiState, aiChangedAt = null;
+try { aiState = JSON.parse(localStorage.getItem(aiKey)); } catch {}
+function rotateAI() {
+  aiState = takeNextKnowledge(aiIds, aiState);
+  const [topic, title, body] = aiCards[aiState.last];
+  const tip = document.getElementById('aiTip');
+  tip.querySelector('b').textContent = 'AI · ' + topic;
+  tip.querySelector('span').textContent = (aiCards.length - aiState.remaining.length) + ' / ' + aiCards.length;
+  tip.querySelector('h2').textContent = title;
+  tip.querySelector('p').textContent = body;
+  aiChangedAt = Date.now();
+  try { localStorage.setItem(aiKey, JSON.stringify(aiState)); } catch {}
+}
+setInterval(() => {
+  if (selectedTheme === 'ai' && !document.hidden && Date.now() - aiChangedAt >= 60000) rotateAI();
+}, 1000);
 function applyTheme() {
+  if (selectedTheme !== 'ai') aiChangedAt = null;
+  else if (aiChangedAt === null) rotateAI();
   updateCircuitKnowledge();
   document.body.className = selectedTheme;
   hero.hidden = true;
@@ -846,10 +985,10 @@ if (selectedTheme === "arcade") {
   themeName.textContent = "ARCADE";
 }
 
-if (selectedTheme === "cyber") {
-  label.textContent = `CLOCK_OUT // ${dateText}`;
-  extra.textContent = "STATUS : COUNTDOWN ACTIVE";
-  themeName.textContent = "CYBER";
+if (selectedTheme === "ai") {
+  label.textContent = `${dateText} · 下班時間`;
+  extra.textContent = "";
+  themeName.textContent = "AI";
 }
 
 if (selectedTheme === "retro") {
@@ -1181,7 +1320,7 @@ async function loadOffTime(manual = false) {
 
 // 快速選擇十種風格。
 const themeLabels = {
-  depp:"電影", arcade:"太空街機", cyber:"科技", retro:"復古", bluelan:"藍調",
+  depp:"電影", arcade:"太空街機", ai:"AI 小知識", retro:"復古", bluelan:"藍調",
   circuit:"電路小知識", island:"海島度假", japan:"日本", home:"新房子", nephew:"小可愛"
 };
 function changeTheme(direction) {
