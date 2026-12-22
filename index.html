@@ -636,8 +636,8 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 <g fill="#f7ced5" stroke="#d598aa" stroke-width="2"><g transform="translate(70 130)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(130 105)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(175 50)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(220 135)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(280 125)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(235 190)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(310 205)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1380 110)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1310 140)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1260 170)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1190 135)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g><g transform="translate(1170 215)"><circle cx="-13" cy="-7" r="17"/><circle cx="12" cy="-10" r="17"/><circle cy="14" r="17"/><circle r="6" fill="#d8879d"/></g></g></svg><div class="petals"><i style="--x:0%;--delay:-0s;--duration:12s;--sway:70px"></i><i style="--x:37%;--delay:-1.3s;--duration:13s;--sway:100px"></i><i style="--x:74%;--delay:-2.6s;--duration:14s;--sway:130px"></i><i style="--x:11%;--delay:-3.9000000000000004s;--duration:15s;--sway:160px"></i><i style="--x:48%;--delay:-5.2s;--duration:16s;--sway:190px"></i><i style="--x:85%;--delay:-6.5s;--duration:17s;--sway:70px"></i><i style="--x:22%;--delay:-7.800000000000001s;--duration:18s;--sway:100px"></i><i style="--x:59%;--delay:-9.1s;--duration:12s;--sway:130px"></i><i style="--x:96%;--delay:-10.4s;--duration:13s;--sway:160px"></i><i style="--x:33%;--delay:-11.700000000000001s;--duration:14s;--sway:190px"></i><i style="--x:70%;--delay:-13s;--duration:15s;--sway:70px"></i><i style="--x:7%;--delay:-14.3s;--duration:16s;--sway:100px"></i><i style="--x:44%;--delay:-15.600000000000001s;--duration:17s;--sway:130px"></i><i style="--x:81%;--delay:-16.900000000000002s;--duration:18s;--sway:160px"></i><i style="--x:18%;--delay:-18.2s;--duration:12s;--sway:190px"></i><i style="--x:55%;--delay:-19.5s;--duration:13s;--sway:70px"></i><i style="--x:92%;--delay:-20.8s;--duration:14s;--sway:100px"></i><i style="--x:29%;--delay:-22.1s;--duration:15s;--sway:130px"></i></div></div>
   <section class="hero" id="hero" hidden>
     <img id="heroImage"
-         src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Johnny_Depp_%2221_Jump_Street%22_(1987_FOX_press_photo).jpg"
-         alt="Johnny Depp">
+         src="https://upload.wikimedia.org/wikipedia/commons/f/fc/JohnnyDeppJune07_Portrait_size.jpg"
+         alt="Johnny Depp at the Pirates of the Caribbean premiere (2006)">
   </section>
 
   <section class="card">
@@ -702,8 +702,8 @@ const themeName = document.getElementById("themeName");
 function applyTheme() {
   document.body.className = selectedTheme;
   hero.hidden = true;
-  heroImage.src = "https://upload.wikimedia.org/wikipedia/commons/c/c0/Johnny_Depp_%2221_Jump_Street%22_(1987_FOX_press_photo).jpg";
-  heroImage.alt = "Johnny Depp";
+  heroImage.src = "https://upload.wikimedia.org/wikipedia/commons/f/fc/JohnnyDeppJune07_Portrait_size.jpg";
+  heroImage.alt = "Johnny Depp at the Pirates of the Caribbean premiere (2006)";
   credit.textContent = "";
 const today = taipeiParts();
 const dateText = `${today.month}/${today.day}`;
@@ -713,7 +713,7 @@ if (selectedTheme === "depp") {
   hero.hidden = false;
   label.textContent = `${dateText} · 下班時間`;
   extra.textContent = "工作會結束。今晚會開始。";
-  credit.innerHTML = 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Johnny_Depp_%2221_Jump_Street%22_(1987_FOX_press_photo).jpg" target="_blank" rel="noopener">FOX · 21 Jump Street (1987)</a>';
+  credit.innerHTML = 'Photo: <a href="https://commons.wikimedia.org/wiki/File:JohnnyDeppJune07_Portrait_size.jpg" target="_blank" rel="noopener">Caroline Bonarde Ucci · Pirates premiere (2006)</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · Cropped / filtered on display';
   themeName.textContent = "CINEMA";
 }
 
