@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08090c">
-<meta name="apple-mobile-web-app-title" content="下班 4.0">
+<meta name="apple-mobile-web-app-title" content="下班 4.3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>下班 4.0</title>
-<meta property="og:title" content="下班 4.0">
+<title>下班 4.3</title>
+<meta property="og:title" content="下班 4.3">
 <meta property="og:description" content="即時下班倒數、工時進度與今日行程。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://beidandow.github.io/work-time/">
@@ -121,38 +121,21 @@ body.depp {
 }
 
 /* =========================================================
-   THEME 2 — SPACE ARCADE
+   THEME 2 — GTA V · PS4
 ========================================================= */
-body.arcade {background:#0c0924;color:#f6f4ff}
-.arcade .page {
-  padding:36px 18px;
-  background:radial-gradient(circle at 12px 18px,#fff9 1px,transparent 1.5px) 0 0/97px 81px,
-    radial-gradient(circle at 40px 35px,#85edff 1px,transparent 1.5px) 0 0/143px 131px,
-    radial-gradient(ellipse at 50% 80%,#612078,#231754 50%,#090820 90%);
-}
-.arcade .page::after {
-  inset:auto -60% -10% ;height:38%;animation:none;
-  background:linear-gradient(#db5aff66 1px,transparent 1px) 0 0/100% 28px,
-    linear-gradient(90deg,#db5aff66 1px,transparent 1px) 50% 0/45px 100%;
-  transform:perspective(230px) rotateX(55deg);border-top:2px solid #f786ff;
-}
-.arcade .card {
-  min-width:0;background:#100e30ed;border:3px solid #86fff0;padding:22px clamp(12px,4vw,26px);
-  box-shadow:0 0 0 4px #160b38,0 0 0 6px #a779ff,0 10px 0 4px #6034aa,0 0 36px #8944ff80;
-  font-family:ui-monospace,Menlo,Consolas,monospace;
-}
-.arcade-hud {display:none}
-.arcade .arcade-hud {display:flex;align-items:center;justify-content:space-between;color:#ffdc71;font:bold 14px monospace;letter-spacing:.1em;margin-bottom:18px}
-.arcade-hud svg {width:65px;height:48px}
-.arcade .label {color:#7affec;letter-spacing:.12em;font-weight:700;font-size:14px}
-.arcade .time {font-size:clamp(48px,16vw,90px);line-height:1.25;letter-spacing:-.055em;text-shadow:0 4px #a95cff,0 7px #452d99}
-.arcade .countdown {color:#ffdf7a;font-weight:800;font-size:clamp(18px,5vw,24px);margin-top:8px}
-.arcade .updated {margin-top:7px;opacity:.72}
-.arcade #workProgress {color:#58ffcb;border-radius:0}
-.arcade #progressTrack {border-radius:0;outline:1px solid #9077cf;mask:repeating-linear-gradient(90deg,#000 0 4.5%,transparent 4.5% 5%)}
-.arcade .extra {color:#ff94c8;font-weight:bold;letter-spacing:.1em;margin:18px 0 0;font-size:14px}
-.arcade .daily-status,.arcade #overtime {border-radius:4px;border:1px solid #6054a1;background:#201c48}
-.arcade #credit:empty {display:none}
+body.gta5{background:#101626;color:#fff8ed}
+.gta5 .page{padding:28px 15px;background:radial-gradient(ellipse at 75% 12%,#ffcb75 0%,#ec7962 18%,transparent 46%),linear-gradient(155deg,#884269,#312445 55%,#081b23)}
+.gta5 .card{min-width:0;padding:24px clamp(14px,4vw,24px);background:#0a161bf5;border:1px solid #ffdfb077;border-radius:14px;box-shadow:0 20px 60px #0e0c2255}
+.gta5 .time{font:bold clamp(56px,18vw,88px)/1.15 ui-monospace,monospace;letter-spacing:-.06em}
+.gta5 .label,.gta5 .countdown{color:#9df2bf;font-size:16px;font-weight:700}
+.gta5 .updated{margin-top:8px;opacity:.7}
+.gta5 #gtaTip{display:block;text-align:left;margin:19px 0 14px;border-top:2px solid #ffae75;padding-top:14px;min-height:170px}
+#gtaTip{display:none}
+#gtaTip header{display:flex;justify-content:space-between;font:bold 13px monospace;color:#ffbe8a}
+#gtaTip h2{font-size:20px;margin:12px 0 6px}
+#gtaTip p{font-size:15px;line-height:1.75;color:#e3efef;margin:0}
+#gtaTip kbd{font:bold 14px monospace;color:#a2ffd2;white-space:nowrap}
+.gta5 .daily-status,.gta5 #overtime{border:1px solid #94e2bd50;background:#14292e}
 
 /* =========================================================
    THEME 3 — CYBER HUD
@@ -681,22 +664,11 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 
   <section class="card">
 <div class="nephew-gallery" aria-label="小可愛相簿"><figure class="nephew-photo"><span class="photo-star" aria-hidden="true">✦</span><img src="assets/nephew-portrait.webp" alt="今天的小主角" width="326" height="425"><figcaption>今天也要開心收工</figcaption></figure><figure class="nephew-photo nephew-balloon"><img src="assets/nephew-balloon.png" alt="小可愛拿著藍色造型氣球" width="303" height="504"><figcaption>帶著氣球，一起去玩</figcaption></figure></div>
-    <div class="arcade-hud" aria-hidden="true">
-      <span>1UP</span>
-      <svg viewBox="0 0 26 20" shape-rendering="crispEdges">
-        <path fill="#ffdc71" d="M2 2h1v1h1v1H3v1H2V4H1V3h1zm21 6h1v1h1v1h-1v1h-1v-1h-1V9h1z"/>
-        <path fill="#62efe6" d="M12 0h2v3h2v6h2v2h2v5h-4v-2h-6v2H6v-5h2V9h2V3h2z"/>
-        <path fill="#fefaff" d="M12 2h2v3h1v7h-4V5h1z"/>
-        <path fill="#38298d" d="M12 6h2v3h-2z"/>
-        <path fill="#ff609e" d="M6 12h2v4H6zm12 0h2v4h-2zm-7 2h4v3h-1v2h-2v-2h-1z"/>
-        <path fill="#ffde64" d="M12 14h2v3h-2z"/>
-      </svg>
-      <span style="color:#ff629a">♥♥♥</span>
-    </div>
     <p class="label" id="label">TODAY · 下班時間</p>
     <h1 class="time" id="offTime">--:--</h1>
     <p class="countdown" id="countdown">讀取中…</p>
     <p class="updated" id="updated"></p>
+    <aside id="gtaTip" aria-label="GTA V 操作技巧"><header><b></b><span></span></header><h2></h2><p></p></aside>
     <aside id="aiTip" aria-label="AI 小知識">
       <header><svg aria-hidden="true" viewBox="0 0 36 28" width="32" height="26" fill="currentColor">
         <path d="M4 6L18 4 32 14 18 24 4 6 18 14 4 22 18 24M4 22L18 4M18 14H32" stroke="currentColor" opacity=".7" fill="none"/>
@@ -777,11 +749,11 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 const GIST_RAW =
   "https://gist.githubusercontent.com/Beidandow/ae9a628b872d72ef0e019324ac6cadae/raw/clockin.json";
 
-const THEMES = ["depp", "arcade", "ai", "retro", "bluelan", "circuit", "island", "japan", "home", "nephew"];
+const THEMES = ["depp", "gta5", "ai", "retro", "bluelan", "circuit", "island", "japan", "home", "nephew"];
 
 /* 每次載入網頁隨機抽一個 Theme */
 const themeParam = new URLSearchParams(location.search).get("theme");
-const requestedTheme = themeParam === "minimal" ? "arcade" : themeParam === "cyber" ? "ai" : themeParam;
+const requestedTheme = ["minimal","arcade","gta"].includes(themeParam) ? "gta5" : themeParam === "cyber" ? "ai" : themeParam;
 let selectedTheme = THEMES.includes(requestedTheme) ? requestedTheme : THEMES[Math.floor(Math.random() * THEMES.length)];
 document.body.className = selectedTheme;
 
@@ -940,27 +912,84 @@ const aiCards = [["模型原理","Token 怎麼算？","模型把文字切成小�
 ["工作效率","練習主動回想","「根據這段筆記一次只問一題，等我回答後再訂正，最後用不同情境重考答錯的概念。」"],
 ["工作效率","把筆記轉成複習卡","「每張卡只考一個概念，正面放問題，背面放答案和一個容易混淆的反例。」"],
 ["工作效率","核對摘要有沒有漏項","「從原文抽出所有日期、數值和否定句，逐項檢查摘要是否遺漏或改變意思。」"]];
-const aiIds = aiCards.map((_, i) => i);
-const aiKey = 'work-time:ai:v1';
-let aiState, aiChangedAt = null;
-try { aiState = JSON.parse(localStorage.getItem(aiKey)); } catch {}
-function rotateAI() {
-  aiState = takeNextKnowledge(aiIds, aiState);
-  const [topic, title, body] = aiCards[aiState.last];
-  const tip = document.getElementById('aiTip');
-  tip.querySelector('b').textContent = 'AI · ' + topic;
-  tip.querySelector('span').textContent = (aiCards.length - aiState.remaining.length) + ' / ' + aiCards.length;
-  tip.querySelector('h2').textContent = title;
-  tip.querySelector('p').textContent = body;
-  aiChangedAt = Date.now();
-  try { localStorage.setItem(aiKey, JSON.stringify(aiState)); } catch {}
+const gtaCards = [["故事模式","快速存檔","自由活動時按 ↑ 開手機，選「快速存檔」再選欄位。任務中若無法使用，先完成任務再存。"],
+["故事模式","保留任務前的進度","進入任務標記前，按 ↑ 用手機另存到新欄位。想重試不同選擇時，就能讀回這個時間點。"],
+["故事模式","回家存檔","回到目前角色的安全屋，走近床邊，依畫面提示開啟存檔選單。睡覺也會推進遊戲時間。"],
+["故事模式","切換主角","按住 ↓ 叫出角色輪盤，右搖桿指向已解鎖的角色，再放開 ↓。部分任務會限制切換。"],
+["故事模式","看清下一個路口","短按 ↓ 暫時拉遠小地圖，先看接下來要轉幾個彎。按太久會叫出角色輪盤。"],
+["故事模式","暫停查看地圖","按 OPTIONS，切到「地圖」分頁。先找到任務字母，再看附近有沒有方便進入的道路。"],
+["故事模式","換成第一人稱","短按觸控板切換視角，多按幾次就能切回第三人稱。開車時也能切換到車內視角。"],
+["故事模式","開啟互動選單","長按觸控板叫出互動選單。只想換鏡頭時，輕按一下就放開。"],
+["步行探索","慢跑與衝刺","左搖桿往前推，按住 × 慢跑。需要短距離加速時，改成連按 ×。"],
+["步行探索","安靜移動","按下左搖桿 L3 進入潛行，再輕推左搖桿控制步速。再按一次 L3 可退出。"],
+["步行探索","翻過矮牆","面向矮牆往前走，靠近時按 □。如果只在原地跳，試著正對牆面再靠近一點。"],
+["步行探索","邊走邊觀察","左搖桿控制行進方向，右搖桿轉動鏡頭。先在空地練習繞圈時一直看著同一個物體。"],
+["步行探索","快速回頭看","一般步行時按住 R3 看後方，放開就回到原本視角，省去轉動整圈鏡頭的時間。"],
+["步行探索","進出載具","走到車門旁按 △ 上車。下車前先等車停穩，再按 △，避免角色摔出去。"],
+["步行探索","接聽來電","手機響時按 × 接聽，按 ○ 掛斷。接聽前先看螢幕上的來電者名稱。"],
+["步行探索","辨認搖桿按鍵","L3 和 R3 是把左右搖桿垂直按下。練習時先讓搖桿回正，才不會同時改變方向。"],
+["戰鬥操作","利用掩體","靠近矮牆或柱子按 R1 進入掩護。需要離開時再按一次 R1。"],
+["戰鬥操作","從掩體探頭","貼住掩體後按住 L2 瞄準，放開 L2 就縮回。先確認視角能越過障礙物。"],
+["戰鬥操作","瞄準時翻滾","在空曠處按住 L2，左搖桿推向想移動的方向，再按 □ 翻滾。"],
+["戰鬥操作","切換武器","按住 L1 打開武器輪盤，用右搖桿指向想選的類別，放開 L1 確認。"],
+["戰鬥操作","切換同類裝備","按住 L1 選定輪盤中的一格，若該類有多項裝備，再按方向鍵 ← 或 → 切換。"],
+["戰鬥操作","快速收起武器","短按 L1 收起手上的武器，再短按一次可重新拿出。長按才會打開輪盤。"],
+["戰鬥操作","手動換彈","持槍步行時按 ○ 重新裝填。靠近其他角色時，先留意同一按鍵也可能觸發近戰。"],
+["戰鬥操作","啟動特殊能力","能力條有餘量時同時按 L3 和 R3。麥可和崔佛可在步行時使用，富蘭克林則要開車。"],
+["地面駕駛","起步別急著踩到底","輕壓 R2 起步，車身回正後再逐漸壓深。用同一輛車比較半油門和全油門的起步差異。"],
+["地面駕駛","煞車與倒車","行駛中按 L2 減速，車停穩後繼續按就會倒車。只想停車時，停穩就鬆開。"],
+["地面駕駛","髮夾彎怎麼轉？","進彎前先鬆 R2、按 L2 降速。轉向時短按 R1 拉手煞車，車頭對準出口後放開。"],
+["地面駕駛","高速微調方向","左搖桿只推一小段就回正，觀察車身反應。高速時直接推到底容易左右搖擺。"],
+["地面駕駛","查看追車距離","開車時短暫按住 R3 往後看，放開後鏡頭回正。直線路段最適合練習。"],
+["地面駕駛","開關車燈","坐在駕駛座時短按方向鍵 → 切換車燈。面對牆面測試，最容易看出燈光變化。"],
+["地面駕駛","敞篷車收車頂","把支援電動車頂的敞篷車停穩，長按方向鍵 →，等開合動畫完成再起步。"],
+["地面駕駛","切換電台","開車時按住方向鍵 ← 打開電台輪盤，用右搖桿選台。只想快速換台就短按 ←。"],
+["地面駕駛","按喇叭或開警笛","一般車輛按 L3 鳴喇叭。換成有警笛的緊急車輛，短按 L3 可切換警笛。"],
+["地面駕駛","富蘭克林的急彎技巧","駕車接近急彎時同時按 L3＋R3，利用慢動作修正方向，出彎後再按一次節省能力條。"],
+["飛行操作","直升機垂直起飛","保持左搖桿置中，按 R2 上升。先飛到高於附近屋頂的位置，再輕推左搖桿前進。"],
+["飛行操作","直升機原地轉向","左搖桿回正，用 L1 或 R1 讓機頭向左或向右轉。先對準目的地，再往前飛。"],
+["飛行操作","直升機平穩降落","先把機身調平，輕按 L2 降低高度。快接地時輕補 R2，減緩下降速度。"],
+["飛行操作","飛機拉起機頭","沿跑道按住 R2 加速，速度足夠後把左搖桿輕輕往後拉。拉太猛容易讓機頭抬得過高。"],
+["飛行操作","收放起落架","駕駛有可收式起落架的飛機時按 L3。降落前切到第三人稱，確認輪子已放下。"],
+["飛行操作","飛機對準跑道","接近跑道時用 L1、R1 小幅修正機頭方向。左搖桿左右推會讓機翼傾斜。"]];
+function makeDeck(key, cards, selector, prefix) {
+  const ids = cards.map((_,i)=>i);
+  const tip = document.querySelector(selector);
+  let state;
+  try { state = JSON.parse(localStorage.getItem(key)); } catch {}
+  return () => {
+    state = takeNextKnowledge(ids, state);
+    const [topic, title, body] = cards[state.last];
+    tip.querySelector('b').textContent = prefix + topic;
+    tip.querySelector('span').textContent = (cards.length - state.remaining.length) + ' / ' + cards.length;
+    tip.querySelector('h2').textContent = title;
+    const p = tip.querySelector('p');
+    p.textContent = '';
+    if (cards === gtaCards) {
+      body.split(/(OPTIONS|[LR][123]|[↑↓←→△○×□])/g).forEach((part,i) => {
+        if(i%2) {const k=document.createElement('kbd'); k.textContent=part; p.append(k);}
+        else p.append(part);
+      });
+    } else p.textContent = body;
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
+  };
 }
-setInterval(() => {
-  if (selectedTheme === 'ai' && !document.hidden && Date.now() - aiChangedAt >= 60000) rotateAI();
-}, 1000);
+const decks = {
+  ai: makeDeck('work-time:ai:v1',aiCards,'#aiTip','AI · '),
+  gta5: makeDeck('work-time:gta5:v1',gtaCards,'#gtaTip','PS4 · ')
+};
+let activeDeck, tipChangedAt;
+function updateTips() {
+  const next = decks[selectedTheme];
+  if (next && (activeDeck !== next || Date.now()-tipChangedAt >= 60000)) {
+    next();
+    tipChangedAt = Date.now();
+  }
+  activeDeck = next;
+}
+setInterval(() => { if (!document.hidden) updateTips(); },1000);
 function applyTheme() {
-  if (selectedTheme !== 'ai') aiChangedAt = null;
-  else if (aiChangedAt === null) rotateAI();
+  updateTips();
   updateCircuitKnowledge();
   document.body.className = selectedTheme;
   hero.hidden = true;
@@ -969,7 +998,7 @@ function applyTheme() {
   credit.textContent = "";
 const today = taipeiParts();
 const dateText = `${today.month}/${today.day}`;
-document.title = "下班 4.0";
+document.title = "下班 4.3";
 
 if (selectedTheme === "depp") {
   hero.hidden = false;
@@ -979,10 +1008,10 @@ if (selectedTheme === "depp") {
   themeName.textContent = "CINEMA";
 }
 
-if (selectedTheme === "arcade") {
-  label.textContent = `STAGE ${dateText} · 下班時間`;
-  extra.textContent = "★ 今日任務・準時下班 ★";
-  themeName.textContent = "ARCADE";
+if (selectedTheme === "gta5") {
+  label.textContent = `GTA V · PS4 ｜ ${dateText} 下班時間`;
+  extra.textContent = "";
+  themeName.textContent = "GTA V";
 }
 
 if (selectedTheme === "ai") {
@@ -1175,7 +1204,7 @@ function renderRestDay() {
   document.getElementById('offGreeting').textContent = '今天放鬆一下，工作日再繼續。';
   const now = taipeiParts();
   label.textContent = `${now.month}/${now.day} · 休息日`;
-  document.title = "下班 4.0";
+  document.title = "下班 4.3";
   extra.textContent = '';
   document.getElementById('updated').textContent = '';
   return true;
@@ -1320,7 +1349,7 @@ async function loadOffTime(manual = false) {
 
 // 快速選擇十種風格。
 const themeLabels = {
-  depp:"電影", arcade:"太空街機", ai:"AI 小知識", retro:"復古", bluelan:"藍調",
+  depp:"電影", gta5:"GTA V 操作技巧", ai:"AI 小知識", retro:"復古", bluelan:"藍調",
   circuit:"電路小知識", island:"海島度假", japan:"日本", home:"新房子", nephew:"小可愛"
 };
 function changeTheme(direction) {
