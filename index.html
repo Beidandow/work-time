@@ -124,8 +124,20 @@ body.depp {
    THEME 2 — GTA V · PS4
 ========================================================= */
 body.gta5{background:#101626;color:#fff8ed}
-.gta5 .page{padding:28px 15px;background:radial-gradient(ellipse at 75% 12%,#ffcb75 0%,#ec7962 18%,transparent 46%),linear-gradient(155deg,#884269,#312445 55%,#081b23)}
-.gta5 .card{min-width:0;padding:24px clamp(14px,4vw,24px);background:#0a161bf5;border:1px solid #ffdfb077;border-radius:14px;box-shadow:0 20px 60px #0e0c2255}
+.gta5 .page{
+  --gta-art:url("https://media.gtaboom.com/media/images/07/a4/2013_05_michael-trevor-franklin.jpg");
+  padding:28px 15px;
+  background:linear-gradient(180deg,#10162619 0%,#10162620 45%,#10162680 100%) center/cover no-repeat,var(--gta-art) center center/cover no-repeat,linear-gradient(155deg,#884269,#312445 55%,#081b23);
+}
+@media(max-width:650px){
+  .gta5 .page{
+    align-items:start;padding-top:clamp(110px,32vw,208px);
+    background:linear-gradient(180deg,transparent 0vw,#10162613 25vw,#101626cc 56vw,#101626 76vw) center top/100% 100% no-repeat,var(--gta-art) center top/100% auto no-repeat,#101626;
+  }
+}
+.gta5 .card{min-width:0;padding:24px clamp(14px,4vw,24px);background:rgba(10,22,27,.34);border:1px solid #ffdfb077;border-radius:14px;box-shadow:0 20px 60px #0e0c2255;text-shadow:0 1px 5px #000,0 2px 12px #0008;-webkit-backdrop-filter:none;backdrop-filter:none}
+.gta5 .credit{font-size:10px;opacity:.8;margin-top:12px}
+.gta5 #gtaTip p{color:#fff}
 .gta5 .time{font:bold clamp(56px,18vw,88px)/1.15 ui-monospace,monospace;letter-spacing:-.06em}
 .gta5 .label,.gta5 .countdown{color:#9df2bf;font-size:16px;font-weight:700}
 .gta5 .updated{margin-top:8px;opacity:.7}
@@ -135,7 +147,7 @@ body.gta5{background:#101626;color:#fff8ed}
 #gtaTip h2{font-size:20px;margin:12px 0 6px}
 #gtaTip p{font-size:15px;line-height:1.75;color:#e3efef;margin:0}
 #gtaTip kbd{font:bold 14px monospace;color:#a2ffd2;white-space:nowrap}
-.gta5 .daily-status,.gta5 #overtime{border:1px solid #94e2bd50;background:#14292e}
+.gta5 .daily-status,.gta5 #overtime{border:1px solid #94e2bd60;background:rgba(20,41,46,.19)}
 
 /* =========================================================
    THEME 3 — CYBER HUD
@@ -1011,6 +1023,7 @@ if (selectedTheme === "depp") {
 if (selectedTheme === "gta5") {
   label.textContent = `GTA V · PS4 ｜ ${dateText} 下班時間`;
   extra.textContent = "";
+  credit.innerHTML = 'Artwork: <a href="https://www.rockstargames.com/newswire/article/25o2411819aok8/original-gtav-artwork-michael-franklin-trevor.html" target="_blank" rel="noopener">Rockstar Games</a> · <a href="https://www.gtaboom.com/new-gta-5-artwork-released-ba68" target="_blank" rel="noopener">Image source</a>';
   themeName.textContent = "GTA V";
 }
 
