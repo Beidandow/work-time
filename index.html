@@ -382,10 +382,31 @@ body.circuit { background:#061b17; color:#d8ffe8; }
     linear-gradient(135deg,#092a21,#03130f);
 }
 .circuit .page::before {
-  content:""; position:absolute; inset:0; z-index:-1; opacity:.55;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='none' stroke='%23ae9750' stroke-width='1.5'%3E%3Cpath d='M0 35h65l25 25v50h45l25-25h120M0 160h45l35 35v85M280 185h-55l-35 35v60M135 0v35l40 40h105M0 245h30l30-30M220 0v25l25 25h35M115 280v-50l30-30v-45h55l20-20h60'/%3E%3Ccircle cx='90' cy='110' r='5'/%3E%3Ccircle cx='135' cy='35' r='5'/%3E%3Ccircle cx='145' cy='155' r='5'/%3E%3Ccircle cx='60' cy='215' r='5'/%3E%3C/g%3E%3Cg fill='%234b8260'%3E%3Crect x='28' y='68' width='17' height='32' rx='3'/%3E%3Crect x='208' y='82' width='32' height='17' rx='3'/%3E%3Crect x='104' y='158' width='13' height='25' rx='2'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:280px 280px;
+  content:""; position:absolute; inset:0; z-index:-1; opacity:.42;
+  background-image:linear-gradient(#74ba8218 1px,transparent 1px),linear-gradient(90deg,#74ba8218 1px,transparent 1px);
+  background-size:24px 24px;
 }
+.gpio-compare {display:none}
+.circuit .card {width:min(100%,500px)}
+.circuit .gpio-compare {
+  display:block; margin:18px 0 4px; padding:14px 10px 12px;
+  border:1px solid #688260; border-radius:12px; background:#031711;
+  color:#d8ffe8; text-align:left;
+}
+.gpio-compare h2 {margin:0 0 10px;text-align:center;font:700 13px/1.4 Consolas,monospace;letter-spacing:.03em}
+.gpio-compare .gpio-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.gpio-compare .gpio-panel {min-width:0;border:1px solid #41634c;border-radius:8px;padding:8px 6px;background:#0b251c}
+.gpio-compare h3 {margin:0;text-align:center;font:700 clamp(12px,3.3vw,15px)/1.4 Consolas,monospace}
+.gpio-compare .od {color:#f4cc83}
+.gpio-compare .pp {color:#8ef4d2}
+.gpio-compare svg {width:100%;height:auto;display:block;margin:4px auto 2px;max-width:180px}
+.gpio-compare dl {margin:6px 0 0;font-size:clamp(10px,2.8vw,12px);line-height:1.45}
+.gpio-compare dl div {display:flex;gap:5px;align-items:baseline;border-top:1px solid #34513f;padding:5px 0}
+.gpio-compare dt {color:#b5c9bb;font:600 10px/1.4 Consolas,monospace;flex:0 0 31px}
+.gpio-compare dd {margin:0;min-width:0;overflow-wrap:anywhere}
+.gpio-compare figcaption {font-size:10px;line-height:1.5;margin-top:9px;color:#b5c9bb;text-align:center}
+.gpio-compare figcaption a {color:inherit}
+@media(max-width:360px){.circuit .card {padding-left:14px;padding-right:14px}.circuit .gpio-compare {padding-left:6px;padding-right:6px}.gpio-compare .gpio-panel {padding-left:4px;padding-right:4px}}
 .circuit .card {
   padding:44px 24px 28px; border:2px solid #b09a59; border-radius:20px;
   background:linear-gradient(145deg,rgba(16,48,34,.97),rgba(5,24,18,.98));
@@ -658,6 +679,54 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
     <h1 class="time" id="offTime">--:--</h1>
     <p class="countdown" id="countdown">讀取中…</p>
     <p class="updated" id="updated"></p>
+    <figure class="gpio-compare" aria-label="Open-Drain 與 Push-Pull 輸出比較">
+      <h2>GPIO OUTPUT · 輸出架構比較</h2>
+      <div class="gpio-columns">
+        <section class="gpio-panel">
+          <h3 class="od">OPEN-DRAIN</h3>
+          <svg viewBox="0 0 150 130" role="img" aria-label="上拉電阻接 VPU，輸出節點連到低側 NMOS，NMOS 接地">
+            <g fill="none" stroke="#d0e6d6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M62 16V26L57 30 67 35 57 40 67 45 57 50 62 54V64H125M62 64V79M62 101V117M50 117H74M54 121H70M58 125H66"/>
+              <rect x="40" y="79" width="44" height="22" rx="3" fill="#193c2b"/>
+              <circle cx="62" cy="64" r="2.7" fill="#f4cc83" stroke="none"/>
+              <circle cx="125" cy="64" r="2.5" fill="#0b251c"/>
+            </g>
+            <g font-family="Consolas,monospace" font-size="10" fill="#d8ffe8" text-anchor="middle">
+              <text x="62" y="12" fill="#f4cc83">VPU</text><text x="94" y="42" fill="#f4cc83">Rpull-up</text>
+              <text x="111" y="59">OUT</text><text x="62" y="93" font-size="9">NMOS</text><text x="94" y="123">GND</text>
+            </g>
+          </svg>
+          <dl>
+            <div><dt>HIGH</dt><dd>NMOS OFF<br>電阻拉高</dd></div>
+            <div><dt>LOW</dt><dd>NMOS ON<br>主動拉低</dd></div>
+            <div><dt>上升</dt><dd>受 R × C 影響</dd></div>
+            <div><dt>用途</dt><dd>I²C・共享中斷</dd></div>
+          </dl>
+        </section>
+        <section class="gpio-panel">
+          <h3 class="pp">PUSH-PULL</h3>
+          <svg viewBox="0 0 150 130" role="img" aria-label="高側 PMOS 接 VDD，低側 NMOS 接地，兩個開關共同連接輸出節點">
+            <g fill="none" stroke="#d0e6d6" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M62 16V26M62 48V79M62 64H125M62 101V117M50 117H74M54 121H70M58 125H66"/>
+              <rect x="40" y="26" width="44" height="22" rx="3" fill="#193c2b"/>
+              <rect x="40" y="79" width="44" height="22" rx="3" fill="#193c2b"/>
+              <circle cx="62" cy="64" r="2.7" fill="#8ef4d2" stroke="none"/>
+              <circle cx="125" cy="64" r="2.5" fill="#0b251c"/>
+            </g>
+            <g font-family="Consolas,monospace" font-size="10" fill="#d8ffe8" text-anchor="middle">
+              <text x="62" y="12" fill="#8ef4d2">VDD</text><text x="62" y="40" font-size="9">PMOS</text><text x="111" y="59">OUT</text><text x="62" y="93" font-size="9">NMOS</text><text x="94" y="123">GND</text>
+            </g>
+          </svg>
+          <dl>
+            <div><dt>HIGH</dt><dd>PMOS ON<br>主動拉高</dd></div>
+            <div><dt>LOW</dt><dd>NMOS ON<br>主動拉低</dd></div>
+            <div><dt>上升</dt><dd>通常較快</dd></div>
+            <div><dt>用途</dt><dd>SPI・一般 GPIO</dd></div>
+          </dl>
+        </section>
+      </div>
+      <figcaption>等效電路，省略閘極控制 · <a href="https://www.ti.com/lit/an/sdaa246/sdaa246.pdf" target="_blank" rel="noopener">TI 技術參考</a></figcaption>
+    </figure>
     <div id="liveProgress" hidden><div id="progressTrack"><progress id="workProgress" max="100" value="0" aria-label="工時進度"></progress></div><p id="progressText"></p></div><p id="offGreeting" aria-live="polite"></p>
     <details id="overtime">
       <summary>今日加班時間<span id="otSummary">0.0 hr</span></summary>
@@ -737,7 +806,7 @@ if (selectedTheme === "retro") {
 
 if (selectedTheme === "circuit") {
   label.textContent = `${dateText} · 下班時間`;
-  extra.textContent = "WORK TIME / CIRCUIT EDITION";
+  extra.textContent = "OPEN-DRAIN vs PUSH-PULL";
   themeName.textContent = "CIRCUIT";
 }
 
