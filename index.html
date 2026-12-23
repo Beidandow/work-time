@@ -232,10 +232,30 @@ body.ai {
 /* =========================================================
    THEME 4 — LINUX
 ========================================================= */
-#mjTip{display:none}
+.tableArt,#mjTip{display:none}
+.mahjong .tableArt{display:block;position:absolute;inset:0;margin:auto;width:min(100%,820px);height:min(100%,900px);pointer-events:none;opacity:.57}
+.tableArt .fan{position:absolute;left:19%;top:19%;font-size:clamp(17px,5.3vw,29px);transform:rotate(-21deg)}
+.tableArt .fan i{position:absolute;left:-1.65em;top:-2em;transform-origin:50% 168%;transform:rotate(calc(var(--n)*7deg));width:3.4em;height:4.95em;padding:.15em;background:linear-gradient(135deg,#fffdf0,#ddd6b8);border:1px solid #aaa68e;border-radius:.26em;box-shadow:0 .14em .25em #0005;color:#172934;font:bold 1em/1 Georgia,serif}
+.tableArt small{display:block;font-size:.9em}
+.tableArt .fan i.redSuit,.pokerRow .redSuit{color:#b12331}
+.tableArt .fan i:last-child:after{content:"♠";display:block;text-align:center;font-size:1.85em}
+.tableArt .fan.bottom{left:82%;top:79%;transform:rotate(154deg)}
+.tableArt .tiles{position:absolute;display:flex;gap:.18em;right:1%;top:13%;transform:rotate(22deg);font-size:clamp(26px,7vw,44px)}
+.tableArt .tiles.bottom{right:auto;left:0;top:74%;transform:rotate(-23deg)}
+.tableArt .tiles i{display:grid;place-items:center;width:1.56em;height:2.16em;border-radius:.18em;background:linear-gradient(145deg,#fffef4,#ecdcb1);box-shadow:0 .12em #b5a27b,0 .28em #148f68,0 .36em .25em #001c17;color:#192c4f;font:bold 1em serif}
+.tableArt .tiles i:first-child{color:#b32426;transform:translateY(-.28em) rotate(-6deg)}
+.tableArt .tiles i:nth-child(2){color:#006345}
+.mahjong .card{text-shadow:0 1px 4px #00231e}
+.mjRack{text-shadow:none}
+.mjRack:has(.pokerRow){flex-direction:column;align-items:center;gap:5px}
+.mjRack .pokerRow{display:flex;align-items:center;gap:4px}
+.pokerRow small{width:2.4em;color:#ffe4a6;font-size:12px}
+.pokerRow i{width:clamp(27px,8vw,35px);padding:4px 0;border-radius:4px;background:#fff9e9;color:#172534;box-shadow:0 2px #cabe9e;font:bold 16px/1 Georgia,serif;white-space:pre;text-align:center}
+@media(max-width:520px){.tableArt .fan{left:22%;top:15%}.tableArt .fan.bottom{left:79%;top:82%}.tableArt .tiles{right:-4%;top:11%}.tableArt .tiles.bottom{left:-3%;top:78%}}
+
 body.mahjong{background:#062c23;color:#fff8df}
 .mahjong .page{padding:25px 13px;background:radial-gradient(ellipse at top,#218065,transparent 70%),repeating-linear-gradient(45deg,#ffffff04 0 1px,transparent 1px 4px),#052f28}
-.mahjong .card{width:min(100%,466px);min-width:0;padding:24px clamp(13px,4vw,23px);border-radius:20px;background:#083c32e8;border:1px solid #d7b775;box-shadow:inset 0 0 0 5px #083a31,inset 0 0 0 6px #ffd99033,0 12px 36px #001d19aa}
+.mahjong .card{width:min(100%,466px);min-width:0;padding:24px clamp(13px,4vw,23px);border-radius:20px;background:rgba(4,46,37,.72);border:1px solid #d7b775;box-shadow:inset 0 0 0 5px #083a31,inset 0 0 0 6px #ffd99033,0 12px 36px #001d19aa}
 .mahjong .label,.mahjong .countdown{color:#ffe2a1;font-weight:700;letter-spacing:.06em}
 .mahjong .time{font:bold clamp(56px,18vw,86px)/1.2 Georgia,serif;margin:5px 0}
 .mahjong .updated{margin-top:8px;opacity:.75}
@@ -644,6 +664,12 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 
 <body>
 <main class="page">
+  <div class="tableArt" aria-hidden="true">
+    <div class="fan"><i style="--n:-6" class="">A<small>♠</small></i><i style="--n:-5" class="redSuit">2<small>♥</small></i><i style="--n:-4" class="">3<small>♣</small></i><i style="--n:-3" class="redSuit">4<small>♦</small></i><i style="--n:-2" class="">5<small>♠</small></i><i style="--n:-1" class="redSuit">6<small>♥</small></i><i style="--n:0" class="">7<small>♣</small></i><i style="--n:1" class="redSuit">8<small>♦</small></i><i style="--n:2" class="">9<small>♠</small></i><i style="--n:3" class="redSuit">10<small>♥</small></i><i style="--n:4" class="">J<small>♣</small></i><i style="--n:5" class="redSuit">Q<small>♦</small></i><i style="--n:6" class="">K<small>♠</small></i></div>
+    <div class="tiles"><i>中</i><i>發</i><i>白</i></div>
+    <div class="fan bottom"><i style="--n:-6" class="">A<small>♠</small></i><i style="--n:-5" class="redSuit">2<small>♥</small></i><i style="--n:-4" class="">3<small>♣</small></i><i style="--n:-3" class="redSuit">4<small>♦</small></i><i style="--n:-2" class="">5<small>♠</small></i><i style="--n:-1" class="redSuit">6<small>♥</small></i><i style="--n:0" class="">7<small>♣</small></i><i style="--n:1" class="redSuit">8<small>♦</small></i><i style="--n:2" class="">9<small>♠</small></i><i style="--n:3" class="redSuit">10<small>♥</small></i><i style="--n:4" class="">J<small>♣</small></i><i style="--n:5" class="redSuit">Q<small>♦</small></i><i style="--n:6" class="">K<small>♠</small></i></div>
+    <div class="tiles bottom"><i>中</i><i>南</i><i>東</i></div>
+  </div>
 <div class="hsinchu-decor" aria-hidden="true"><span class="lantern lantern-left"></span><span class="lantern lantern-right"></span></div>
 <div class="nephew-decor" aria-hidden="true"><span>✦</span><span>☁</span><span>✧</span><span>♡</span><span>✦</span><span>☁</span></div>
 
@@ -670,7 +696,7 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
     <p class="countdown" id="countdown">讀取中…</p>
     <p class="updated" id="updated"></p>
     <aside id="gtaTip" aria-label="GTA V 操作技巧"><header><b></b><span></span></header><h2></h2><p></p></aside>
-    <aside id="mjTip" aria-label="台灣十六張麻將技巧"><header><b></b><span></span></header><h2></h2><div class="mjRack" role="img"></div><p></p></aside>
+    <aside id="mjTip" aria-label="台麻與十三支規則技巧"><header><b></b><span></span></header><h2></h2><div class="mjRack" role="img"></div><p></p></aside>
     <aside id="linuxTip" aria-label="Linux 指令技巧"><header><b></b><span></span></header><h2></h2><code></code><p></p></aside>
     <aside id="aiTip" aria-label="AI 小知識">
       <header><svg aria-hidden="true" viewBox="0 0 36 28" width="32" height="26" fill="currentColor">
@@ -1090,6 +1116,57 @@ function showTiles(rack, hand) {
     rack.append(row);
   }
 }
+const pokerCards = [["分墩規則","十三張怎麼分？","2♠ 2♥ 7♣ / 3♣ 4♥ 5♦ 6♣ 7♦ / 8♠ 9♠ 10♠ J♠ Q♠","由上而下是頭墩 3 張、中墩 5 張、尾墩 5 張。這手依序是一對、順子、同花順。"],
+["分墩規則","什麼叫倒水？","A♠ A♥ 3♦ / K♠ K♦ 8♣ 7♥ 4♣ / 2♣ 3♣ 4♦ 5♠ 6♦","頭墩一對 A 比中墩一對 K 大，這樣排會倒水。把兩對互換，尾墩保留順子就能修正。"],
+["分墩規則","中墩能壓過尾墩嗎？","5♠ 5♥ 5♣ 9♦ 9♥ / 4♣ 6♣ 8♣ J♣ K♣","假設上排是中墩、下排是尾墩，葫蘆大於同花，順序排反了。兩墩交換後，再檢查頭墩。"],
+["分墩規則","跟對手怎麼比？","A♦ Q♣ 7♥ / K♥ K♣ 2♦","只比相同位置的墩。若這兩排是雙方頭墩，下排一對 K 勝過上排的 A 散牌。"],
+["分墩規則","怎麼記住強弱順序？","6♣ 6♦ 3♠ / 7♥ 7♦ 8♣ 8♠ 2♦ / 9♥ 9♣ 9♠ J♦ J♣","從頭往尾逐步變強。這手是一對、兩對、葫蘆。送出前從尾往回檢查一次。"],
+["分墩規則","頭墩三張同花算什麼？","A♥ 9♥ 4♥","一般比墩時，頭墩只認散牌、一對、三條。這三張通常按 A 散牌比，特殊牌型另依桌規。"],
+["分墩規則","頭墩三張連號呢？","7♣ 8♠ 9♥","一般頭墩不計順子，這手以 9 為最大單張。碰到任何一對都會輸。"],
+["分墩規則","頭墩最強的牌型","Q♠ Q♥ Q♣","頭墩三條俗稱衝三。記得檢查中墩，若中墩只有兩對，就會倒水。"],
+["分墩規則","頭墩一對怎麼比？","8♣ 8♦ 2♥ / 7♥ 7♠ A♣","先比對子的點數。上排對 8 比下排對 7 大，即使下排有 A 也追不回來。"],
+["分墩規則","頭墩全是散牌怎麼比？","A♣ J♠ 4♦ / A♦ 10♣ 9♥","兩邊最大張都是 A，就看第二張。J 大於 10，所以這次上排贏。"],
+["五張牌型","烏龍是什麼？","A♠ J♥ 8♦ 6♣ 3♠","五張沒有成對，也沒湊到順子或同花，叫散牌或烏龍。比較時從最大張往下看。"],
+["五張牌型","一對的另外三張","Q♣ Q♥ A♠ 8♦ 3♥","兩張 Q 組成一對。若雙方都是對 Q，按常見點數比法，再依序比較其餘三張。"],
+["五張牌型","兩對先比哪一對？","K♥ K♣ 3♠ 3♥ 6♦ / Q♠ Q♦ J♥ J♣ A♠","先看最大對子。上排對 K 大過下排對 Q，不必先算兩對加起來有多大。"],
+["五張牌型","兩對的大對相同時","J♠ J♥ 8♣ 8♦ 2♣ / J♣ J♦ 7♠ 7♦ A♣","雙方最大對子都是 J，按點數比法接著比小對。上排的 8 贏過下排的 7。"],
+["五張牌型","三條與兩對誰大？","3♥ 3♣ 3♦ 8♠ Q♥ / A♥ A♠ K♦ K♣ J♦","先比牌型，再比點數。即使只是三條 3，也能勝過 A 和 K 組成的兩對。"],
+["五張牌型","順子一定要同花色嗎？","6♠ 7♥ 8♦ 9♣ 10♠","五個連續點數就能成順子，花色可以不同。若五張還同花色，就升為同花順。"],
+["五張牌型","同花一定要連號嗎？","2♦ 5♦ 8♦ J♦ A♦","五張同一花色就能成同花。這副沒有連號，按一般牌型大小仍高於普通順子。"],
+["五張牌型","葫蘆看哪三張？","4♣ 4♥ 4♠ A♥ A♦","三條加一對就是葫蘆。這手主體是三條 4，對 A 再大也不能把主體換成 A。"],
+["五張牌型","鐵支怎麼認？","8♠ 8♥ 8♦ 8♣ K♥","四張同點數加一張其他牌，又叫四條。一般五張牌型裡，鐵支大於葫蘆。"],
+["五張牌型","同花順的兩個條件","9♣ 10♣ J♣ Q♣ K♣","五張既同花色又連號才成立。把其中的 J 換成紅心 J，就只剩普通順子。"],
+["比牌練習","兩副葫蘆誰贏？","6♠ 6♥ 6♦ A♣ A♥ / 7♣ 7♦ 7♥ 2♣ 2♦","下排贏。先比較三條的點數，三條 7 勝三條 6，對 A 派不上用場。"],
+["比牌練習","哪一副順子大？","4♦ 5♥ 6♠ 7♣ 8♥ / 5♣ 6♦ 7♥ 8♠ 9♦","下排是 9 高順，上排是 8 高順。這兩副都沒有 A，直接比最大點數即可。"],
+["比牌練習","同花和順子哪個放尾墩？","9♦ 10♠ J♣ Q♥ K♠ / 2♥ 4♥ 6♥ 8♥ J♥","下排同花比上排順子強。只用這兩組排中、尾墩時，同花要放尾墩。"],
+["比牌練習","頭墩放三條會倒水嗎？","5♦ 5♣ 5♥ / 6♥ 7♠ 8♦ 9♣ 10♦ / J♠ J♥ J♣ 4♦ 4♠","這手不會。中墩順子比頭墩三條大，尾墩葫蘆又比中墩順子大。"],
+["比牌練習","三墩都是一對怎麼排？","4♣ 4♠ 9♦ / 8♣ 8♥ A♦ J♥ 2♠ / Q♥ Q♦ 10♣ 7♥ 3♠","先比每墩的對子。對 4、對 8、對 Q 由小到大，符合頭、中、尾的順序。"],
+["桌規提醒","A 能接在 2 前面嗎？","A♠ 2♥ 3♣ 4♦ 5♠","不少玩法承認這副順子，但大小排序可能不同。開桌先問 A2345 排在哪裡。"],
+["桌規提醒","同點數要比花色嗎？","K♠ K♥ 8♦ / K♦ K♣ 8♥","兩排頭墩都是對 K 帶 8。只比點數時打平，若另比花色，照該桌約定處理。"],
+["桌規提醒","六對半怎麼看？","2♠ 2♥ 4♦ / 4♣ 6♥ 6♣ 8♠ 8♦ / 10♣ 10♦ Q♠ Q♥ A♣","把三排合起來看，六組對子加一張單牌。有些桌可直接報特殊牌型，先確認規則。"],
+["桌規提醒","一條龍要同花色嗎？","2♣ 3♦ 4♠ / 5♥ 6♣ 7♠ 8♦ 9♥ / 10♦ J♣ Q♥ K♠ A♦","一般一條龍指 2 到 A 各一張。這裡分行只為方便閱讀，是否另計同花一條龍依桌規。"],
+["桌規提醒","什麼叫打槍？","9♠ 9♥ 3♣ / 4♣ 5♦ 6♠ 7♥ 8♣ / Q♣ Q♦ Q♥ J♠ J♦","即使這手有葫蘆，仍要逐墩比。對同一位對手三墩都贏才叫打槍，加分方式依桌規。"]];
+function showPoker(rack, hand, topic) {
+  rack.textContent = '';
+  rack.setAttribute('aria-label',hand);
+  const rows = hand.split(' / ');
+  rows.forEach((group,i)=>{
+    const row = document.createElement('span');
+    row.className = 'pokerRow';
+    if (rows.length === 3 && topic !== '桌規提醒') {
+      const name = document.createElement('small');
+      name.textContent = ['頭墩','中墩','尾墩'][i];
+      row.append(name);
+    }
+    for (const card of group.split(' ')) {
+      const el = document.createElement('i');
+      if (/[♥♦]/.test(card)) el.className='redSuit';
+      el.textContent = card.slice(0,-1) + '\n' + card.slice(-1);
+      row.append(el);
+    }
+    rack.append(row);
+  });
+}
 function makeDeck(key, cards, selector, prefix) {
   const ids = cards.map((_,i)=>i);
   const tip = document.querySelector(selector);
@@ -1103,7 +1180,10 @@ function makeDeck(key, cards, selector, prefix) {
     tip.querySelector('h2').textContent = title;
     const p = tip.querySelector('p');
     p.textContent = '';
-    if (cards === mjCards) {
+    if (cards === pokerCards) {
+      showPoker(tip.querySelector('.mjRack'),body,topic);
+      p.textContent = explanation;
+    } else if (cards === mjCards) {
       showTiles(tip.querySelector('.mjRack'),body);
       p.textContent = explanation;
     } else if (cards === linuxCards) {
@@ -1118,8 +1198,19 @@ function makeDeck(key, cards, selector, prefix) {
     try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
   };
 }
+const tableDecks = [
+  makeDeck('work-time:mahjong:v1',mjCards,'#mjTip','台麻 · '),
+  makeDeck('work-time:thirteen:v1',pokerCards,'#mjTip','十三支 · ')
+];
+const tableKey = 'work-time:table-next:v1';
+let nextGame = 1;
+try { if (localStorage.getItem(tableKey) === '0') nextGame = 0; } catch {}
 const decks = {
-  mahjong: makeDeck('work-time:mahjong:v1',mjCards,'#mjTip','台麻 · '),
+  mahjong() {
+    tableDecks[nextGame]();
+    nextGame = 1 - nextGame;
+    try { localStorage.setItem(tableKey,String(nextGame)); } catch {}
+  },
   linux: makeDeck('work-time:linux:v1',linuxCards,'#linuxTip','Linux · '),
   ai: makeDeck('work-time:ai:v1',aiCards,'#aiTip','AI · '),
   gta5: makeDeck('work-time:gta5:v1',gtaCards,'#gtaTip','PS4 · ')
@@ -1168,9 +1259,9 @@ if (selectedTheme === "ai") {
 }
 
 if (selectedTheme === "mahjong") {
-  label.textContent = `台灣十六張 · ${dateText} 下班時間`;
+  label.textContent = `台麻 × 十三支 · ${dateText} 下班時間`;
   extra.textContent = "";
-  themeName.textContent = "麻將";
+  themeName.textContent = "台麻 × 十三支";
 }
 if (selectedTheme === "linux") {
   label.textContent = `linux:~ · ${dateText} 下班時間`;
@@ -1503,7 +1594,7 @@ async function loadOffTime(manual = false) {
 
 // 快速選擇十種風格。
 const themeLabels = {
-  depp:"電影", gta5:"GTA V 操作技巧", ai:"AI 小知識", linux:"Linux 指令技巧", mahjong:"台灣十六張", bluelan:"藍調",
+  depp:"電影", gta5:"GTA V 操作技巧", ai:"AI 小知識", linux:"Linux 指令技巧", mahjong:"台麻 × 十三支", bluelan:"藍調",
   circuit:"電路小知識", island:"海島度假", japan:"日本", home:"新房子", nephew:"小可愛"
 };
 function changeTheme(direction) {
