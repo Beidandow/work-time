@@ -232,6 +232,23 @@ body.ai {
 /* =========================================================
    THEME 4 — LINUX
 ========================================================= */
+#mjTip{display:none}
+body.mahjong{background:#062c23;color:#fff8df}
+.mahjong .page{padding:25px 13px;background:radial-gradient(ellipse at top,#218065,transparent 70%),repeating-linear-gradient(45deg,#ffffff04 0 1px,transparent 1px 4px),#052f28}
+.mahjong .card{width:min(100%,466px);min-width:0;padding:24px clamp(13px,4vw,23px);border-radius:20px;background:#083c32e8;border:1px solid #d7b775;box-shadow:inset 0 0 0 5px #083a31,inset 0 0 0 6px #ffd99033,0 12px 36px #001d19aa}
+.mahjong .label,.mahjong .countdown{color:#ffe2a1;font-weight:700;letter-spacing:.06em}
+.mahjong .time{font:bold clamp(56px,18vw,86px)/1.2 Georgia,serif;margin:5px 0}
+.mahjong .updated{margin-top:8px;opacity:.75}
+.mahjong #mjTip{display:block;margin:18px 0 12px;padding:14px 0;border-block:1px solid #f5d38d55}
+#mjTip header{display:flex;justify-content:space-between;color:#ffdd91;font-size:13px}
+#mjTip h2{font-size:19px;margin:10px 0}
+#mjTip p{font-size:15px;line-height:1.6;text-align:left;margin:14px 0 0}
+.mjRack,.mjRack span{display:flex;justify-content:center;gap:3px}
+.mjRack{flex-wrap:wrap;gap:9px 7px}
+.mjTile{display:grid;place-content:center;width:clamp(23px,7vw,32px);height:clamp(36px,10vw,45px);background:linear-gradient(135deg,#fffef4,#f3e6bf);box-shadow:0 3px #c9b891,0 5px #168165,0 7px 7px #001c17;border-radius:4px;white-space:pre;font:900 18px/1.04 serif;color:#152b3c}
+.mj萬,.mj條,.mj筒{font-size:clamp(14px,3.8vw,17px)}
+.mj萬,.mj中,.mj春{color:#ad2822}.mj發,.mj條,.mj蘭{color:#086144}.mj筒,.mj白{color:#16458b}
+.mahjong #overtime,.mahjong .daily-status{background:#032a2477;border:1px solid #ffdd9144}
 body.linux{background:#090f15;color:#e1eaf1}
 .linux .page{padding:24px 13px;background:radial-gradient(ellipse at top,#173630,transparent 65%),#080f16}
 .linux .card{width:min(100%,470px);min-width:0;background:#101920;border:1px solid #34464e;border-radius:16px;box-shadow:0 20px 65px #0006;padding:0 clamp(14px,4vw,24px) 20px}
@@ -653,6 +670,7 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
     <p class="countdown" id="countdown">讀取中…</p>
     <p class="updated" id="updated"></p>
     <aside id="gtaTip" aria-label="GTA V 操作技巧"><header><b></b><span></span></header><h2></h2><p></p></aside>
+    <aside id="mjTip" aria-label="台灣十六張麻將技巧"><header><b></b><span></span></header><h2></h2><div class="mjRack" role="img"></div><p></p></aside>
     <aside id="linuxTip" aria-label="Linux 指令技巧"><header><b></b><span></span></header><h2></h2><code></code><p></p></aside>
     <aside id="aiTip" aria-label="AI 小知識">
       <header><svg aria-hidden="true" viewBox="0 0 36 28" width="32" height="26" fill="currentColor">
@@ -734,7 +752,7 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 const GIST_RAW =
   "https://gist.githubusercontent.com/Beidandow/ae9a628b872d72ef0e019324ac6cadae/raw/clockin.json";
 
-const THEMES = ["depp", "gta5", "ai", "linux", "bluelan", "circuit", "island", "japan", "home", "nephew"];
+const THEMES = ["depp", "gta5", "ai", "linux", "mahjong", "bluelan", "circuit", "island", "japan", "home", "nephew"];
 
 /* 每次載入網頁隨機抽一個 Theme */
 const themeParam = new URLSearchParams(location.search).get("theme");
@@ -997,6 +1015,81 @@ const linuxCards = [["Log 追蹤","即時看新訊息","tail -f test.log","先�
 ["Shell 技巧","統計最常見的訊息","sort test.log | uniq -c | sort -rn | head","先讓相同行相鄰，再統計次數。若每行都有時間戳，先移除時間欄再統計。"],
 ["Shell 技巧","略過空白行","grep -v '^[[:space:]]*$' test.log","濾掉空行和只含空白字元的行。結果印在終端機，原檔保持不變。"],
 ["Shell 技巧","列出每行最後一欄","awk '{print $NF}' test.log","awk 預設按空白分欄。NF 是欄位數，$NF 可取出最後一欄。"]];
+const mjCards = [["牌桌基本功","十六張，為何十七張胡？","123萬 456筒","一般胡牌要五組面子加一對將。沒有槓時，五組各三張，再加兩張將，剛好十七張。"],
+["牌桌基本功","吃過兩次，還缺幾組？","234條 678萬","桌面兩組也算進五組。剩下的暗牌只要再湊三組面子和一對將。"],
+["牌桌基本功","字牌能排順子嗎？","東南西 中發白","風牌和三元牌都不能排順子。要湊面子，得用相同的字牌組成刻子或槓。"],
+["牌桌基本功","順子不能跨花色","3萬 4筒 5條","數字雖然相連，花色卻不同。換成三萬、四萬、五萬才是一組順子。"],
+["牌桌基本功","九後面接一嗎？","891筒","同花色也不能從九繞回一。八九筒只能靠七筒湊成順子。"],
+["牌桌基本功","哪一組能當將？","55萬 東東","兩張完全相同就能當將，字牌也可以。一般胡牌只需要一對將。"],
+["牌桌基本功","紅中能吃嗎？","中中","別人打出紅中時，這對可以碰成刻子。若紅中是唯一的將，先看看碰完能否找到新將。"],
+["牌桌基本功","誰先出第一張？","東南西北","補花完成後，莊家先打出一張。其餘三家各持十六張，輪到自己再摸。"],
+["牌桌基本功","補花後又摸到花","春 蘭","花牌亮出後從牌尾補牌。若補到的還是花，就繼續補，直到拿到一般牌。"],
+["牌桌基本功","一張牌有幾個人要？","45萬 66萬","上家打六萬，你想吃，另一家想碰，通常碰優先。若有人要胡，胡牌優先。"],
+["吃碰與槓","只能吃哪一家？","34筒","上家打二筒或五筒才能吃。對家打五筒時，若已符合胡牌條件，照樣可以胡。"],
+["吃碰與槓","碰牌不挑方向","北北","任何一家打出北風都可以碰。碰完先亮出三張北風，接著打出一張，不再摸牌。"],
+["吃碰與槓","吃牌有幾種選法？","34567萬","上家打五萬，可用三四、四六或六七萬去吃。先想好吃完要留哪一搭。"],
+["吃碰與槓","吃完記得少摸一次","68條","吃上家的七條後，亮出六七八條，再打一張。這一巡已經進牌，不必另外摸。"],
+["吃碰與槓","明槓怎麼開？","777筒","手裡有三張七筒，別人打出第四張時可以明槓。槓完從牌尾補一張，再決定要打什麼。"],
+["吃碰與槓","加槓和暗槓的差別","發發發 發","先碰發財，後來自己摸到第四張再加上去，叫加槓。四張都在自己手裡才是暗槓的情況。"],
+["吃碰與槓","槓了怎麼多一張？","3333條","四張槓牌只算一組。若整手只有一槓，胡牌時連槓一起數會有十八張，另計花牌。"],
+["吃碰與槓","四張一樣也可以拆開","123萬 333萬","三萬共四張，剛好能分給一組順子和一組刻子。決定暗槓前，先看會不會拆掉順子。"],
+["吃碰與槓","碰完還算門清嗎？","白白白","碰牌會失去門清。若是自己摸齊三張白板，留在手裡當暗刻，仍可維持門清。"],
+["吃碰與槓","碰牌前先算剩幾張","東東東 234筒","已經亮出兩組，正常打完牌後應剩十張暗牌。每多亮一組，暗牌就少三張。"],
+["常見牌型","碰碰胡怎麼認？","222筒 西西西","五組面子都由刻子或槓組成，另外留一對將。只要有一組順子，就不符合碰碰胡。"],
+["常見牌型","清一色能留字牌嗎？","234萬 777萬","整手連將都必須是同一種數牌。若最後用東風當將，就要改看混一色。"],
+["常見牌型","混一色的將怎麼選？","345條 中中","同一門數牌搭配字牌。將可以是字牌，也可以是同一門的數牌。"],
+["常見牌型","小三元差在哪裡？","中中中 發發發 白白","三元牌中兩種成刻或槓，第三種當將。圖中用白板當將，另外還需三組面子。"],
+["常見牌型","大三元要幾組？","中中中 發發發 白白白","中、發、白都成刻或槓。台麻還要補足兩組面子和一對將，才是完整胡牌。"],
+["常見牌型","小四喜的關鍵","東東東 南南南 西西西 北北","三種風牌成刻或槓，第四種風牌作將。圖中還缺兩組面子。"],
+["常見牌型","大四喜還缺什麼？","東東東 南南南 西西西 北北北","四種風牌都成刻或槓後，在十六張台麻中仍需一組面子和一對將。"],
+["常見牌型","字一色可以有順子嗎？","東東東 白白白 南南","整手全用字牌，沒有數牌可排順子。一般胡法只能靠五組刻子或槓加一對將。"],
+["常見牌型","平胡先檢查什麼？","234筒 56條","常見台規要求全順子、無字無花、兩面聽且胡別人打的牌。細節以開桌約定為準。"],
+["常見牌型","暗刻怎麼數？","666萬 發發發","自己摸齊、沒有碰出的刻子才算暗刻。靠別人打出的牌胡成最後一刻，通常不算那一組暗刻。"],
+["實戰取捨","一搭看似兩面，還剩幾張？","45萬","三萬和六萬合計八張。若桌面已見三張三萬、兩張六萬，自己也沒拿，最多還有三張未見。"],
+["實戰取捨","邊搭換嵌搭有什麼用？","124筒","若打一筒留二四筒，仍等三筒，但之後摸五筒可再轉成四五筒兩面。"],
+["實戰取捨","嵌搭換兩面","35條","摸到六條，若三條沒有其他用途，打三條留五六條，進張就從四條擴成四條或七條。"],
+["實戰取捨","中張為什麼靈活？","5萬","五萬能參與三四五、四五六、五六七三種順子。一萬只能參與一二三。"],
+["實戰取捨","兩搭可能搶同一張","12萬 45萬","一二萬要三萬，四五萬也能用三萬。算有效牌時，別把同一張三萬重複算兩次。"],
+["實戰取捨","手上有三對怎麼辦？","22筒 55條 東東","先選一對當將，再看另外兩對能不能碰或接成順子。數牌旁邊有靠張時，還能轉搭。"],
+["實戰取捨","字牌已經見底","南南","自己有兩張南風，牌河又有兩張，已無法碰成刻子。這對仍能當將。"],
+["實戰取捨","熟張也可能有風險","7條","某家早先打過七條，後來可能已經換聽。別單靠一張舊捨牌判斷現在是否安全。"],
+["實戰取捨","拆搭前先看整排","23456筒","可以拆成二三四加五六，也能拆成二三加四五六。先列出兩種拆法，再數能完成的牌。"],
+["實戰取捨","同樣聽兩種，張數不同","34萬 88條 99筒","三四萬兩面最多有八張可補。八條與九筒兩對互等成刻，自己已各拿兩張，最多剩四張。"],
+["聽牌練習","1萬 聽什麼？","1萬","其餘五組已完成，還缺將。可胡1萬。五組都齊了，這張只要配成將。"],
+["聽牌練習","12筒 聽什麼？","12筒","其餘四組已完成，將也有了。可胡3筒。一二是邊搭，沒有零可以接。"],
+["聽牌練習","89條 聽什麼？","89條","其餘四組已完成，將也有了。可胡7條。八九是邊搭，九後不能再接十。"],
+["聽牌練習","35萬 聽什麼？","35萬","其餘四組已完成，將也有了。可胡4萬。三五中間只缺四，這叫嵌張。"],
+["聽牌練習","46筒 聽什麼？","46筒","其餘四組已完成，將也有了。可胡5筒。四六缺五，摸三或七都還差一張。"],
+["聽牌練習","23條 聽什麼？","23條","其餘四組已完成，將也有了。可胡1、4條。二三向左接一，向右接四。"],
+["聽牌練習","67萬 聽什麼？","67萬","其餘四組已完成，將也有了。可胡5、8萬。六七向兩端延伸，各有一種。"],
+["聽牌練習","3334筒 聽什麼？","3334筒","其餘四組已完成，還缺將。可胡2、4、5筒。三三當將可等二、五，三三三當刻子則等四。"],
+["聽牌練習","1122條 聽什麼？","1122條","其餘四組已完成，還缺將。可胡1、2條。補哪一對成刻子，另一對就當將。"],
+["聽牌練習","2345萬 聽什麼？","2345萬","其餘四組已完成，還缺將。可胡2、5萬。二三四配五五，或二二配三四五。"],
+["聽牌練習","3456筒 聽什麼？","3456筒","其餘四組已完成，還缺將。可胡3、6筒。三三配四五六，或三四五配六六。"],
+["聽牌練習","4567條 聽什麼？","4567條","其餘四組已完成，還缺將。可胡4、7條。四四配五六七，或四五六配七七。"],
+["聽牌練習","2223萬 聽什麼？","2223萬","其餘四組已完成，還缺將。可胡1、3、4萬。二二作將時看二三，二二二成刻時看單張三。"],
+["聽牌練習","3444筒 聽什麼？","3444筒","其餘四組已完成，還缺將。可胡2、3、5筒。四四作將時看三四，四四四成刻時看單張三。"],
+["聽牌練習","1234條 聽什麼？","1234條","其餘四組已完成，還缺將。可胡1、4條。拆成一二三剩四，或二三四剩一。"],
+["聽牌練習","23456萬 聽什麼？","23456萬","其餘三組已完成，將也有了。可胡1、4、7萬。把二三四或四五六先拿開，再看兩端。"],
+["聽牌練習","34567筒 聽什麼？","34567筒","其餘三組已完成，將也有了。可胡2、5、8筒。拿走三四五剩六七，拿走五六七剩三四。"],
+["聽牌練習","45678條 聽什麼？","45678條","其餘三組已完成，將也有了。可胡3、6、9條。先拆四五六或六七八，別漏掉中間的六。"],
+["聽牌練習","1112345萬 聽什麼？","1112345萬","其餘三組已完成，還缺將。可胡2、3、5、6萬。一一一成刻可等二、五，一一作將還能等三、六。"],
+["聽牌練習","2345678筒 聽什麼？","2345678筒","其餘三組已完成，還缺將。可胡2、5、8筒。把二、五、八輪流當將，剩下都能排成兩組順子。"]];
+function showTiles(rack, hand) {
+  rack.textContent = '';
+  rack.setAttribute('aria-label',hand);
+  for (const group of hand.split(' ')) {
+    const row = document.createElement('span');
+    const suit = /^[1-9]/.test(group) ? group.slice(-1) : '';
+    for (const face of suit ? group.slice(0,-1) : group) {
+      const tile = document.createElement('i');
+      tile.className = 'mjTile mj' + (suit || face);
+      tile.textContent = face + (suit ? '\n' + suit : '');
+      row.append(tile);
+    }
+    rack.append(row);
+  }
+}
 function makeDeck(key, cards, selector, prefix) {
   const ids = cards.map((_,i)=>i);
   const tip = document.querySelector(selector);
@@ -1010,7 +1103,10 @@ function makeDeck(key, cards, selector, prefix) {
     tip.querySelector('h2').textContent = title;
     const p = tip.querySelector('p');
     p.textContent = '';
-    if (cards === linuxCards) {
+    if (cards === mjCards) {
+      showTiles(tip.querySelector('.mjRack'),body);
+      p.textContent = explanation;
+    } else if (cards === linuxCards) {
       tip.querySelector('code').textContent = body;
       p.textContent = explanation;
     } else if (cards === gtaCards) {
@@ -1023,6 +1119,7 @@ function makeDeck(key, cards, selector, prefix) {
   };
 }
 const decks = {
+  mahjong: makeDeck('work-time:mahjong:v1',mjCards,'#mjTip','台麻 · '),
   linux: makeDeck('work-time:linux:v1',linuxCards,'#linuxTip','Linux · '),
   ai: makeDeck('work-time:ai:v1',aiCards,'#aiTip','AI · '),
   gta5: makeDeck('work-time:gta5:v1',gtaCards,'#gtaTip','PS4 · ')
@@ -1070,6 +1167,11 @@ if (selectedTheme === "ai") {
   themeName.textContent = "AI";
 }
 
+if (selectedTheme === "mahjong") {
+  label.textContent = `台灣十六張 · ${dateText} 下班時間`;
+  extra.textContent = "";
+  themeName.textContent = "麻將";
+}
 if (selectedTheme === "linux") {
   label.textContent = `linux:~ · ${dateText} 下班時間`;
   extra.textContent = "";
@@ -1401,7 +1503,7 @@ async function loadOffTime(manual = false) {
 
 // 快速選擇十種風格。
 const themeLabels = {
-  depp:"電影", gta5:"GTA V 操作技巧", ai:"AI 小知識", linux:"Linux 指令技巧", bluelan:"藍調",
+  depp:"電影", gta5:"GTA V 操作技巧", ai:"AI 小知識", linux:"Linux 指令技巧", mahjong:"台灣十六張", bluelan:"藍調",
   circuit:"電路小知識", island:"海島度假", japan:"日本", home:"新房子", nephew:"小可愛"
 };
 function changeTheme(direction) {
