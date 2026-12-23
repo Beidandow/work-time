@@ -230,53 +230,25 @@ body.ai {
 }
 
 /* =========================================================
-   THEME 4 — RETRO DIGITAL CLOCK
-   ========================================================= */
-body.retro {
-  background:#21170f;
-  color:#ffb34c;
-}
-.retro .page {
-  background:
-    radial-gradient(circle at center,#4a2d16 0,#27180e 42%,#120c08 100%);
-}
-.retro .card {
-  padding:38px 24px 32px;
-  border-radius:18px;
-  background:#130f0b;
-  border:8px solid #34271c;
-  box-shadow:0 24px 70px #000;
-}
-.retro .label {
-  color:#b9956a;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.18em;
-}
-.retro .time {
-  margin-top:18px;
-  font-family:Consolas,"Courier New",monospace;
-  font-size:clamp(76px,22vw,106px);
-  line-height:1;
-  font-weight:700;
-  letter-spacing:-.07em;
-  color:#ff9f2f;
-  text-shadow:0 0 8px #ff7b00,0 0 25px rgba(255,100,0,.35);
-}
-.retro .countdown {
-  margin-top:27px;
-  font-size:18px;
-  color:#ffd19a;
-}
-.retro .updated { margin-top:9px; color:#b9956a; }
-.retro .extra {
-  margin-top:30px;
-  padding-top:20px;
-  border-top:1px dashed #5b4027;
-  font-family:Consolas,monospace;
-  font-size:12px;
-  color:#8f7456;
-}
+   THEME 4 — LINUX
+========================================================= */
+body.linux{background:#090f15;color:#e1eaf1}
+.linux .page{padding:24px 13px;background:radial-gradient(ellipse at top,#173630,transparent 65%),#080f16}
+.linux .card{width:min(100%,470px);min-width:0;background:#101920;border:1px solid #34464e;border-radius:16px;box-shadow:0 20px 65px #0006;padding:0 clamp(14px,4vw,24px) 20px}
+.linux .label{font:13px/1.5 ui-monospace,monospace;color:#b8cbd0;padding:14px 0;border-bottom:1px solid #334047;display:flex;align-items:center;justify-content:space-between}
+.linux .label:before{content:"";width:9px;height:9px;border-radius:50%;background:#ff806e;box-shadow:16px 0 #ffce6a,32px 0 #74e6a4;margin-right:34px}
+.linux .time{font:700 clamp(56px,17vw,86px)/1.15 ui-monospace,monospace;color:#8df3ba;letter-spacing:-.055em;margin:14px 0 4px}
+.linux .countdown{font-weight:600;font-size:17px}
+.linux .updated{margin-top:7px;opacity:.7}
+#linuxTip{display:none}
+.linux #linuxTip{display:block;text-align:left;border-top:1px solid #334047;margin:16px 0;padding-top:15px}
+#linuxTip header{display:flex;align-items:center;justify-content:space-between;font:13px monospace;color:#83d7ff}
+#linuxTip span{color:#a7bbc7}
+#linuxTip h2{font-size:18px;margin:10px 0}
+#linuxTip code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;color:#8df3ba;background:#070f14;border-radius:7px;padding:10px 12px;font:14px/1.55 ui-monospace,monospace;user-select:all;-webkit-user-select:all}
+#linuxTip code:before{content:"$ ";color:#81ccf3;user-select:none;-webkit-user-select:none}
+#linuxTip p{margin:10px 0 0;color:#cad8e0;font-size:15px;line-height:1.65}
+.linux #overtime,.linux .daily-status{background:#17262d;border:1px solid #374950}
 
 /* =========================================================
    THEME 5 — BLUE LAN / MIDNIGHT BLUE
@@ -681,6 +653,7 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
     <p class="countdown" id="countdown">讀取中…</p>
     <p class="updated" id="updated"></p>
     <aside id="gtaTip" aria-label="GTA V 操作技巧"><header><b></b><span></span></header><h2></h2><p></p></aside>
+    <aside id="linuxTip" aria-label="Linux 指令技巧"><header><b></b><span></span></header><h2></h2><code></code><p></p></aside>
     <aside id="aiTip" aria-label="AI 小知識">
       <header><svg aria-hidden="true" viewBox="0 0 36 28" width="32" height="26" fill="currentColor">
         <path d="M4 6L18 4 32 14 18 24 4 6 18 14 4 22 18 24M4 22L18 4M18 14H32" stroke="currentColor" opacity=".7" fill="none"/>
@@ -761,11 +734,11 @@ body[data-rest-day="true"] .time{font-size:clamp(48px,15vw,76px);letter-spacing:
 const GIST_RAW =
   "https://gist.githubusercontent.com/Beidandow/ae9a628b872d72ef0e019324ac6cadae/raw/clockin.json";
 
-const THEMES = ["depp", "gta5", "ai", "retro", "bluelan", "circuit", "island", "japan", "home", "nephew"];
+const THEMES = ["depp", "gta5", "ai", "linux", "bluelan", "circuit", "island", "japan", "home", "nephew"];
 
 /* 每次載入網頁隨機抽一個 Theme */
 const themeParam = new URLSearchParams(location.search).get("theme");
-const requestedTheme = ["minimal","arcade","gta"].includes(themeParam) ? "gta5" : themeParam === "cyber" ? "ai" : themeParam;
+const requestedTheme = ["minimal","arcade","gta"].includes(themeParam) ? "gta5" : themeParam === "cyber" ? "ai" : themeParam === "retro" ? "linux" : themeParam;
 let selectedTheme = THEMES.includes(requestedTheme) ? requestedTheme : THEMES[Math.floor(Math.random() * THEMES.length)];
 document.body.className = selectedTheme;
 
@@ -964,6 +937,66 @@ const gtaCards = [["故事模式","快速存檔","自由活動時按 ↑ 開手�
 ["飛行操作","飛機拉起機頭","沿跑道按住 R2 加速，速度足夠後把左搖桿輕輕往後拉。拉太猛容易讓機頭抬得過高。"],
 ["飛行操作","收放起落架","駕駛有可收式起落架的飛機時按 L3。降落前切到第三人稱，確認輪子已放下。"],
 ["飛行操作","飛機對準跑道","接近跑道時用 L1、R1 小幅修正機頭方向。左搖桿左右推會讓機翼傾斜。"]];
+const linuxCards = [["Log 追蹤","即時看新訊息","tail -f test.log","先顯示檔案最後 10 行，再持續追蹤新增內容。按 Ctrl+C 停止查看。"],
+["Log 追蹤","從現在開始追蹤","tail -n 0 -f test.log","略過既有紀錄。重開 DUT 前先跑這行，就能只看新一輪輸出。"],
+["Log 追蹤","追蹤輪替後的檔案","tail -F test.log","GNU tail 會依檔名重試。舊檔被改名、新檔建立後，仍能繼續追蹤。"],
+["Log 追蹤","回看最後 50 行","tail -n 50 test.log","長測中斷時先看最後一段，確認最後完成哪個步驟。"],
+["Log 追蹤","找第一次失敗","grep -inm 1 fail test.log","忽略英文字母大小寫，印出第一個匹配行及行號。注意 fail=0 也會符合。"],
+["Log 追蹤","保留異常前後文","grep -nC 3 timeout test.log","連同前後各 3 行一起列出，方便比對逾時前送出的指令。"],
+["Log 追蹤","統計錯誤行數","grep -ic error test.log","同一行出現兩次 error 只算一行。要算失敗輪數，還得按輪次去重。"],
+["Log 追蹤","精確搜尋特殊字元","grep -nF '[FAIL]' test.log","加上 -F 會逐字比對，方括號就不會被解讀為正規表示式。"],
+["Log 追蹤","擷取特定行號","sed -n '260,270p' test.log","只顯示第 260 到 270 行，包含兩端。行號與測試輪次可能不同。"],
+["Log 追蹤","同時找多種事件","grep -iE 'link up|link down' test.log","用 | 表示「或」，照原始順序保留連線建立與斷線事件。"],
+["網路排查","列出網卡名稱","ip link show","先確認介面名稱。嵌入式板子和電腦的介面不一定都叫 eth0。"],
+["網路排查","查看 IPv4 位址","ip -4 addr show","找 inet 開頭的欄位。尾端的 /24 是網路前綴長度。"],
+["網路排查","查預設閘道","ip route show default","查看 via 後的閘道和 dev 後的出口介面。多張網卡時可能有多筆。"],
+["網路排查","確認往 DUT 的路徑","ip route get 192.168.1.1","在 Linux 控制端查詢核心會選哪個出口和來源 IP，不必先送出測試封包。"],
+["網路排查","看鄰居快取","ip neigh show","比對同網段 IP 與 MAC。STALE 代表近期未確認可達性，仍可能正常連線。"],
+["網路排查","檢查協商速率","ethtool eth0","先換成實際介面名。看 Speed、Duplex 和 Link detected，區分降速與斷線。"],
+["網路排查","確認網卡驅動","ethtool -i eth0","記下 driver、version 和韌體版本。升級前後各查一次，部分欄位可能留空。"],
+["網路排查","追蹤收發錯誤","ip -s link show dev eth0","測試前後各讀一次，計算 RX 和 TX 的 errors、dropped 增量。"],
+["網路排查","看驅動統計","ethtool -S eth0","找 CRC 或丟包相關計數。欄位名稱與支援程度依驅動而異。"],
+["網路排查","查本機監聽埠","ss -lnt","列出本機監聽中的 TCP 埠。若只綁定 127.0.0.1，就只能從本機連入該位址。"],
+["硬體觀察","確認核心版本","uname -r","對照不同韌體的核心版本。要確認完整韌體版號，還要看產品自己的版本資訊。"],
+["硬體觀察","確認 CPU 架構","uname -m","常見結果有 aarch64 和 x86_64。挑選執行檔時還要核對使用者空間的 ABI。"],
+["硬體觀察","查板子型號","tr -d '\\000' < /proc/device-tree/model","使用裝置樹的板子可讀取 model。tr 會濾掉字串結尾的空字元。"],
+["硬體觀察","查看開機參數","cat /proc/cmdline","找 console= 和 root=，確認核心設定的主控台與根檔案系統來源。"],
+["硬體觀察","辨認溫度感測器","grep -H . /sys/class/hwmon/hwmon*/name","先對照名稱，再讀溫度。重開機後 hwmon 編號可能改變。"],
+["硬體觀察","讀取感測器溫度","cat /sys/class/hwmon/hwmon1/temp1_input","先確認編號與單位。若單位是毫攝氏度，39062 就是 39.062°C。"],
+["硬體觀察","辨識熱區來源","grep -H . /sys/class/thermal/thermal_zone*/type","先看熱區名稱，再讀同一目錄下的 temp。別把 SoC 溫度當成 eMMC 溫度。"],
+["硬體觀察","查看 PCIe 裝置","lspci -nn","系統有安裝 pciutils 時，可同時看到裝置名稱和廠商、裝置的數字 ID。"],
+["硬體觀察","比對 PCIe 速率與寬度","lspci -vv | grep -E 'LnkCap:|LnkSta:'","LnkCap 是能力，LnkSta 是目前狀態。多個裝置時加 -s 指定目標，部分資訊需要權限。"],
+["硬體觀察","查看 USB 拓撲","lsusb -t","安裝 usbutils 後可查看裝置掛在哪個 Hub、使用哪個驅動，以及目前的連線速率。"],
+["儲存與檔案","確認剩餘容量","df -h .","顯示目前目錄所在檔案系統的剩餘容量，長測前先確認 Log 寫入位置。"],
+["儲存與檔案","有空間卻無法建檔？","df -i .","檢查 inode 是否耗盡。大量小檔可能先用完 inode，磁碟仍有空間。"],
+["儲存與檔案","量出 Log 目錄大小","du -sh /data/log","加總目錄在磁碟上的用量。把路徑換成實際存放測試紀錄的位置。"],
+["儲存與檔案","確認掛載來源","findmnt -T /data","查出包含 /data 的掛載點、來源與檔案系統類型，確認長測寫到哪裡。"],
+["儲存與檔案","辨認儲存裝置","lsblk -o NAME,SIZE,TYPE,MOUNTPOINT","看區塊裝置和分割區的對應。先核對掛載點，再判斷哪個裝置是測試目標。"],
+["儲存與檔案","查 MMC 裝置類型","cat /sys/block/mmcblk0/device/type","把編號換成實際裝置。MMC 和 SD 都可能使用 mmcblk 名稱。"],
+["儲存與檔案","查看核心儲存訊息","dmesg | grep -i mmc","檢查初始化與逾時訊息。部分系統會限制一般帳號讀取核心紀錄。"],
+["儲存與檔案","找出所有紀錄檔","find . -type f -name '*.log'","單引號讓 find 自己處理星號，避免 Shell 先展開成當前目錄的檔名。"],
+["儲存與檔案","檢查符號連結","readlink -f /sys/class/net/eth0","展開連結取得實際路徑，方便從網路介面追查對應的裝置目錄。"],
+["儲存與檔案","快速比對設定檔","diff -u old.conf new.conf","以舊版為基準，減號表示移除的行，加號表示新增的行。"],
+["系統診斷","確認這次開機多久","cat /proc/uptime","第一個數字是系統開機後經過的秒數，可用來判斷測試途中是否曾重啟。"],
+["系統診斷","查看系統負載","uptime","最後三個數字是近 1、5、15 分鐘的平均負載。它們與 CPU 使用百分比不同。"],
+["系統診斷","看可用記憶體","grep MemAvailable /proc/meminfo","估計還有多少記憶體可供新程式使用，包含部分可回收的快取。"],
+["系統診斷","找記憶體占用大戶","ps -eo pid,comm,rss --sort=-rss | head","使用 procps 時可依常駐記憶體排序。RSS 的單位是 KiB，共享頁面可能被重複計入。"],
+["系統診斷","追蹤系統忙碌狀況","vmstat 1 5","第一筆通常含開機至今的平均統計，後續每秒取樣一次。觀察 r、wa 和 id 的變化。"],
+["系統診斷","查看目前 Shell 的 PID","echo \"$$\"","在互動式 Shell 取得程序編號，再搭配 /proc 目錄查看該程序的狀態。"],
+["系統診斷","看程序使用幾條執行緒","grep Threads /proc/$$/status","這裡查的是目前的 Shell。把 $$ 換成目標 PID，就能查其他程序。"],
+["系統診斷","看已載入的核心模組","cat /proc/modules","只列動態載入的模組。編進核心的驅動不會出現在這份清單。"],
+["系統診斷","回查上次開機的錯誤","journalctl -b -1 -p err","適用於有保留前次日誌的 systemd 系統，列出上次開機期間錯誤及更嚴重的訊息。"],
+["系統診斷","盤點板端工具","busybox --list","查看這版 BusyBox 編入了哪些小工具。即使名稱相同，選項也可能比桌面版少。"],
+["Shell 技巧","找出指令來源","command -v grep","確認 Shell 會執行哪個 grep，可能是別名、函式或執行檔路徑。"],
+["Shell 技巧","確認上一個指令結果","echo \"$?\"","緊接著上一行執行。通常 0 表示成功，grep 回傳 1 則表示沒有匹配行。"],
+["Shell 技巧","切回上一個目錄","cd -","在兩個工作目錄之間來回切換，省去重打完整路徑的時間。"],
+["Shell 技巧","列出隱藏檔","ls -la","檔名以句點開頭時，普通 ls 通常不顯示。加上 -l 還能查看權限與擁有者。"],
+["Shell 技巧","檢查腳本語法","sh -n test.sh","只解析腳本。若腳本使用 Bash 專屬語法，改用 bash -n，語法通過仍需實測。"],
+["Shell 技巧","產生時間戳記","date '+%Y%m%d_%H%M%S'","用年月日時分秒組成可排序的字串。跨設備比對前先確認時區與時間同步。"],
+["Shell 技巧","抓出 CSV 第二欄","cut -d ',' -f 2 test.csv","適合簡單逗號分隔資料。若引號內也有逗號，改用正式的 CSV 解析器。"],
+["Shell 技巧","統計最常見的訊息","sort test.log | uniq -c | sort -rn | head","先讓相同行相鄰，再統計次數。若每行都有時間戳，先移除時間欄再統計。"],
+["Shell 技巧","略過空白行","grep -v '^[[:space:]]*$' test.log","濾掉空行和只含空白字元的行。結果印在終端機，原檔保持不變。"],
+["Shell 技巧","列出每行最後一欄","awk '{print $NF}' test.log","awk 預設按空白分欄。NF 是欄位數，$NF 可取出最後一欄。"]];
 function makeDeck(key, cards, selector, prefix) {
   const ids = cards.map((_,i)=>i);
   const tip = document.querySelector(selector);
@@ -971,13 +1004,16 @@ function makeDeck(key, cards, selector, prefix) {
   try { state = JSON.parse(localStorage.getItem(key)); } catch {}
   return () => {
     state = takeNextKnowledge(ids, state);
-    const [topic, title, body] = cards[state.last];
+    const [topic, title, body, explanation] = cards[state.last];
     tip.querySelector('b').textContent = prefix + topic;
     tip.querySelector('span').textContent = (cards.length - state.remaining.length) + ' / ' + cards.length;
     tip.querySelector('h2').textContent = title;
     const p = tip.querySelector('p');
     p.textContent = '';
-    if (cards === gtaCards) {
+    if (cards === linuxCards) {
+      tip.querySelector('code').textContent = body;
+      p.textContent = explanation;
+    } else if (cards === gtaCards) {
       body.split(/(OPTIONS|[LR][123]|[↑↓←→△○×□])/g).forEach((part,i) => {
         if(i%2) {const k=document.createElement('kbd'); k.textContent=part; p.append(k);}
         else p.append(part);
@@ -987,6 +1023,7 @@ function makeDeck(key, cards, selector, prefix) {
   };
 }
 const decks = {
+  linux: makeDeck('work-time:linux:v1',linuxCards,'#linuxTip','Linux · '),
   ai: makeDeck('work-time:ai:v1',aiCards,'#aiTip','AI · '),
   gta5: makeDeck('work-time:gta5:v1',gtaCards,'#gtaTip','PS4 · ')
 };
@@ -1033,10 +1070,10 @@ if (selectedTheme === "ai") {
   themeName.textContent = "AI";
 }
 
-if (selectedTheme === "retro") {
-  label.textContent = `CLOCK OUT · ${dateText}`;
-  extra.textContent = "WORKDAY TIMER";
-  themeName.textContent = "RETRO";
+if (selectedTheme === "linux") {
+  label.textContent = `linux:~ · ${dateText} 下班時間`;
+  extra.textContent = "";
+  themeName.textContent = "LINUX";
 }
 
 if (selectedTheme === "circuit") {
@@ -1362,7 +1399,7 @@ async function loadOffTime(manual = false) {
 
 // 快速選擇十種風格。
 const themeLabels = {
-  depp:"電影", gta5:"GTA V 操作技巧", ai:"AI 小知識", retro:"復古", bluelan:"藍調",
+  depp:"電影", gta5:"GTA V 操作技巧", ai:"AI 小知識", linux:"Linux 指令技巧", bluelan:"藍調",
   circuit:"電路小知識", island:"海島度假", japan:"日本", home:"新房子", nephew:"小可愛"
 };
 function changeTheme(direction) {
@@ -1374,7 +1411,7 @@ function changeTheme(direction) {
 }
 const swipeSurface = document.querySelector(".page");
 let gesture = null;
-const interactive = "button,summary,a,input,select,textarea,[contenteditable]";
+const interactive = "button,summary,a,input,select,textarea,#linuxTip code,[contenteditable]";
 swipeSurface.addEventListener("pointerdown", event => {
   if (!event.isPrimary || event.button !== 0 || event.target.closest(interactive)) {
     gesture = null;
